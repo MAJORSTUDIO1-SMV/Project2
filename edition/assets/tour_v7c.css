@@ -1,2 +1,0 @@
-/* tour_v7c.css (2026-12-09, Claude chat) · while the tour runs, estimated loaves in the bread row are drawn in full ink so they can be seen on a projector (the slip says they are estimates). */
-body.tour-on #bread .lf.est img { opacity: 1; }

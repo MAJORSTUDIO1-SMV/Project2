@@ -1,0 +1,24 @@
+/* layout_v24.css (2026-12-06) — Sara's notes of 6 Dec:
+   1. the open-detail box (receipt, bread) fits the window whatever the page scale (--zf from top_v24.js): it scrolls to the end;
+   2. How to Explore: the basket engraving under the steps, a printer's hand pointing to Your Edition;
+   3. the ship at the right of the top row replaced by the printing press;
+   4. Prices Current: the compare chart as lines (edition_v24.js). */
+.z-box { top: calc(3vh / var(--zf, 1)); max-height: calc(94vh / var(--zf, 1)); }
+
+.b3-how { display: flex; flex-direction: column; }
+.b3-how__img { margin: auto 0 0; padding-top: 8px; text-align: center; }
+.b3-how__img img { width: auto; max-width: 80%; max-height: 120px; height: auto; display: inline-block; }
+.b3-hand { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 6px 0 0; font-family: var(--display); font-style: italic; font-size: var(--fs-body, 1.15rem); color: var(--ink); }
+.b3-hand__g { font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', serif; font-style: normal; font-size: 38px; line-height: 1; }
+
+.b3-img { display: flex; align-items: center; justify-content: center; }
+.b3-img .eng--press { width: 100%; height: auto; max-height: 240px; object-fit: contain; }
+
+.hl { width: 100%; height: auto; color: var(--ink); overflow: visible; }
+.hl-note { margin: 2px 0 0; font-style: italic; color: var(--ink-2); }
+/* foot of How to Explore: basket + hand on one line */
+.b3-how__foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; padding-top: 6px; }
+.b3-how__foot .b3-how__img { margin: 0; padding: 0; flex: 0 0 auto; }
+.b3-how__foot .b3-how__img img { max-height: 110px; max-width: 120px; }
+.b3-how__foot .b3-hand { margin: 0 0 10px; text-align: right; line-height: 1.15; }
+.b3-how__foot .b3-hand span:first-child { white-space: nowrap; font-size: 0.95rem; }

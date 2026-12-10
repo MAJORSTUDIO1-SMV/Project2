@@ -1,0 +1,2 @@
+/* layout_v19.css (2026-12-06) — smaller region names on the map, so they do not overlap (the legend names the regions too) */
+#map text.rl { font-size: 20px !important; letter-spacing: .5px; }

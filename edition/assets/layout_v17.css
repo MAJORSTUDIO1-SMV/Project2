@@ -1,0 +1,30 @@
+/* layout_v17.css (2026-12-05) — the frame of front_page_mockup_v1: a 1500px newspaper page (scaled to the window by top_v17.js),
+   rows of cells divided by rules, stories as strips under a double rule, region and period menus at the top, motto. */
+.paper { width: 1500px; max-width: none !important; margin: 0 auto !important; padding: 16px 22px 30px !important; }
+html { font-size: 100%; }
+:root { --fs-mast: 84px; --fs-h1: 44px; --fs-h2: 28px; --fs-sec: 19px; --fs-body: 17px; --fs-note: 14.5px; --fs-chart: 13px; }
+body { font-size: var(--fs-body); line-height: 1.4; }
+.mast__title { font-size: var(--fs-mast) !important; margin: 10px 0 2px; }
+.mast__sub { text-align: center; font-family: var(--label); font-size: 22px; letter-spacing: .22em; margin: 0 0 6px; }
+.mast__ed { font-size: var(--fs-note); }
+.secnav a { font-size: var(--fs-sec); }
+/* top rows */
+.band--reader { grid-template-columns: 230px minmax(0, 1fr) 300px; }
+.band--explore { grid-template-columns: 230px minmax(0, 1fr) 230px 230px 230px; }
+.band__img .eng { max-height: 130px; width: auto; }
+.band__map .map { max-height: 220px; }
+.band__sel .sec-t { text-align: center; border: 0; }
+.topsel { width: 100%; font: inherit; font-family: var(--display); font-size: 20px; color: var(--blue); background: var(--card); border: 1px solid var(--ink); padding: 6px 10px; cursor: pointer; }
+.topsel option:disabled { color: var(--ink-3); }
+/* three columns */
+.page3 { grid-template-columns: 230px minmax(0, 1fr) 230px !important; margin-top: 12px; }
+.page3 > .center { padding: 0 20px; }
+/* stories as strips: double rule, small caps title with its roman numeral */
+.center h3.head.zt { font-size: 24px; letter-spacing: .14em; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); padding: 6px 0 4px; margin: 18px 0 8px; }
+.center h3.head.zt .zo { font-family: var(--text); font-size: var(--fs-note); letter-spacing: 0; font-style: italic; }
+.ed-bar { font-size: var(--fs-note); }
+/* notices: small stock cuts */
+.ad--cut .eng { height: 62px; }
+.motto { font-family: var(--display); font-style: italic; font-size: 32px; text-align: center; border-top: 3px double var(--rule); margin: 14px 0 0; padding-top: 8px; }
+#mast-per[hidden] { display: none !important; }
+.topsel { font-size: 17px; padding: 6px 8px; }

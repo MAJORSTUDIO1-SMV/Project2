@@ -1,0 +1,17 @@
+/* fix_v43b.css (2026-12-09, Claude chat) · Bread main view (Sara): side boxes ~15% smaller, less empty space under the balance, one rule only above the loaf row. */
+#bread .bt { grid-template-columns: 0.85fr 1.5fr 0.85fr; gap: 18px; }
+#bread .bt .side { padding: 9px 11px; }
+#bread .bt .side .k { font-size: 11px; }
+#bread .bt .side .v { font-size: 25px; }
+#bread .bt .side .s { font-size: 12px; }
+#bread .bt .side .v .up { font-size: 15px; }
+#bread .bt .side .fx-chg { font-size: 12px; }
+#bread .bal { margin-top: 4px; }
+#bread .verdict { margin: 2px 0 0; }
+#bread .bb-strip { border-top: 0; margin-top: 8px; padding-top: 0; }
+#bread .bb-strip .row-t { margin-top: 6px; }
+#bread .bb-strip .row-h { margin-bottom: 8px; }
+#bread .loaves { height: auto; min-height: 64px; padding-top: 6px; }
+/* Column rules (Sara): the top band's left rule sat 30px right of the news column's rule; now both are one straight line from the top band to the bottom. */
+.band3 { grid-template-columns: 230px minmax(0, 1fr) 230px; }
+.page3 { margin-top: 0 !important; }

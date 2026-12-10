@@ -1,0 +1,4 @@
+/* tour_v3.css (2026-12-08) · over tour_v1/v2.css: while the tour runs, a detail box opens on the left so the tour slip (right) never covers it. */
+body.tour-on .z-box { left: 24px; transform: none; width: calc(100vw - 460px); }
+body.tour-on .tour-slip { z-index: 80; }
+.tour-side { position: fixed; top: 0; right: 0; bottom: 0; width: 400px; z-index: 70; background: #7f7b74; box-shadow: -8px 0 24px rgba(0,0,0,.25); }

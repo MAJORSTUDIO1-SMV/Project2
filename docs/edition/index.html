@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- edition_v43i (2026-12-10, Claude chat) = edition_v43h with edition_v41.js back instead of edition_v43.js (Sara: "Compare goods" chart in dollars again, as before; index only when the two goods have different units). Was: edition_v43h = edition_v43g + fix_v43h.css (section menu dividers continue the column rules). Was: edition_v43g = edition_v43f with edition_v43.js instead of edition_v41.js ("Compare goods" chart as an index, first common period = 100). Was: edition_v43f = edition_v43e + tour_v7d.css (loaves really in full ink during the tour). Was: edition_v43e = edition_v43d + tour_v7c.js/.css (Prices Current one tour step; loaves in full ink during the tour). Was: edition_v43d = edition_v43c + tour_v7b.js + fix_v43d.css (bread tour step and page show the whole loaf row, no fade over it). Was: edition_v43c = edition_v43b + fix_v43c.js (bread box: "in this notice" instead of "the same in every notice"). Was: edition_v43b = edition_v43 + fix_v43b.css/js (bread: smaller side boxes, new intro, no empty flour label, balance cropped so the penny comparison and loaf row move up). Was: edition_v43 = edition_v41c + tour_v7.js/.css (tour fixes; Sara) + fit_v43.js (no small-screen rules: the scaled page keeps its layout on projectors). Was: edition_v41c (2026-12-09) = edition_v41b + fix_v41c.css/js (side columns lighter, map names readable). Was: edition_v41b (2026-12-08) = edition_v41 + fix_v41b.css/js (period menu labels, Continental title and short explainer, no backlink). Was: edition_v41 (2026-12-08) = edition_v40 + v41: sticky bar, Money in dollars only, Bread main view in dollars, Bread detail with axes -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Cost of Revolution</title>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+Double+Pica:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/edition_v16.css">
+  <link rel="stylesheet" href="assets/layout_v16.css">
+  <link rel="stylesheet" href="assets/layout_v17.css">
+  <link rel="stylesheet" href="assets/layout_v18.css">
+  <link rel="stylesheet" href="assets/layout_v19.css">
+  <link rel="stylesheet" href="assets/layout_v20.css">
+  <link rel="stylesheet" href="assets/layout_v22.css">
+  <link rel="stylesheet" href="assets/layout_v23.css">
+  <link rel="stylesheet" href="assets/money_v21.css">
+  <link rel="stylesheet" href="assets/money_v24.css">
+  <link rel="stylesheet" href="assets/layout_v24.css">
+  <link rel="stylesheet" href="assets/bread_v25.css">
+  <link rel="stylesheet" href="assets/pension_v31.css">
+  <link rel="stylesheet" href="assets/pension_v33.css">
+  <link rel="stylesheet" href="assets/pension_v35.css">
+  <link rel="stylesheet" href="assets/bread_balance_v1.css">
+  <link rel="stylesheet" href="assets/edition_v41.css">
+  <link rel="stylesheet" href="assets/tour_v1.css">
+  <link rel="stylesheet" href="assets/tour_v2.css">
+  <link rel="stylesheet" href="assets/tour_v3.css">
+  <link rel="stylesheet" href="assets/tour_v7.css">
+  <link rel="stylesheet" href="assets/fix_v43b.css">
+  <link rel="stylesheet" href="assets/fix_v43d.css">
+  <link rel="stylesheet" href="assets/tour_v7c.css">
+  <link rel="stylesheet" href="assets/tour_v7d.css">
+  <link rel="stylesheet" href="assets/fix_v43h.css">
+  <link rel="stylesheet" href="assets/welcome_v1.css">
+  <link rel="stylesheet" href="assets/fix_v41b.css">
+  <link rel="stylesheet" href="assets/fix_v41c.css">
+</head>
+<body class="style-old">
+  <div class="paper">
+    <!-- STICKY BAR -->
+    <div class="bar" id="bar">
+      <span class="bar__t">The Daily Cost of Revolution</span>
+      <nav class="bar__nav" aria-label="Sections">
+        <a href="#z-money" class="bar__link">The Money</a>
+        <a href="#z-market" class="bar__link">Prices Current</a>
+        <a href="#z-bread" class="bar__link">The Assize of Bread</a>
+        <a href="#pension-iv" class="bar__link">The Pension</a>
+      </nav>
+      <div class="bar__ed">
+        <span class="bar__ed-label">Your edition:</span>
+        <select id="bar-region" aria-label="Choose region"></select>
+        <select id="bar-period" aria-label="Choose period"></select>
+      </div>
+    </div>
+
+    <header class="mast">
+      <div class="mast__top">
+        <span>Vol. I. · Numb. II.</span>
+        <span class="mast__dl"><span id="dl-ed">Mid-Atlantic Edition · 1790s, 1790–1799</span><span id="m-R" hidden></span><span id="m-Y" hidden></span><span id="m-yrs" hidden></span></span>
+        <span>Price One Penny</span>
+      </div>
+      <h1 class="mast__title">The Daily Cost of Revolution</h1>
+      <nav class="secnav" aria-label="Sections" hidden>
+        <a href="#z-money">The Money</a><a href="#z-market">Prices Current</a><a href="#z-bread">The Assize of Bread</a><a href="#pension-iv">The Pension</a><a href="#news">News</a><a href="#sources">Sources</a>
+      </nav>
+    </header>
+
+    <section class="band3" id="band3">
+      <div class="b3-how">
+        <h3 class="b3-h">How to Explore</h3>
+        <ol>
+          <li><span>Select a region on the map.</span></li>
+          <li><span>Choose a period of time.</span></li>
+          <li><span>Click the <span class="blue">blue</span> titles to open a story, and a price to compare goods.</span></li>
+        </ol>
+        <div class="b3-how__foot"><div class="b3-how__img"><img src="assets/eng/eng_basket_v1.png" alt="A basket of everyday goods: corn, a sack of flour, peas, butter, candles, a bottle and firewood"></div><p class="b3-hand"><span>Begin with<br>your edition</span><span class="b3-hand__g" aria-hidden="true">☞</span></p></div>
+      </div>
+      <div class="b3-ed" id="b3-ed">
+        <h3 class="b3-h">Your Edition</h3>
+        <div class="b3-two">
+          <div class="b3-reg"><h4 class="b3-k">Choose your region</h4><div class="ed-map">
+        <div class="ed-map__map"><svg class="map" id="map" viewBox="0 0 640 440" role="img" aria-label="Map of the regions: click a region"></svg><p class="map__cap" id="cap">Main ports</p></div>
+        <ul class="maplegend" id="maplegend" aria-label="Regions">
+          <li data-r="New England"><i></i>New England</li><li data-r="Mid-Atlantic"><i></i>Mid-Atlantic</li><li data-r="South"><i></i>South</li><li data-r="Britain"><i></i>Britain</li>
+        </ul>
+      </div></div>
+          <div class="b3-per"><h4 class="b3-k">Choose your period</h4><div class="ed-bar">
+            <span class="ed-bar__k">Choose the region:</span>
+            <span class="mast__date"><span class="dl" id="dR">Mid-Atlantic</span> edition · <span class="dl" id="dP">1790s</span>, <span id="dY">1790–1799</span></span>
+            <span class="ed-bar__h">click the region to change it</span>
+            <div class="opts" id="opts"></div>
+            <span class="ed-bar__k">Choose the period:</span> <nav class="per-pick" aria-label="Choose the period"></nav>
+          </div></div>
+        </div>
+      </div>
+      <div class="b3-img"><img class="eng eng--press" src="assets/eng/eng_press_v2.png" alt="A printing press with stacks of printed sheets"></div>
+    </section>
+
+    <div class="page3">
+      <aside class="col col--left">
+
+        <section class="news" id="news"></section>
+        <h4 class="kicker">The 1790s</h4>
+        <p class="body"></p>
+                <div class="ad ad--img"><img class="cut cut--top cut--l" src="assets/eng/eng_ship_big_v1.png" alt=""><h5>For Bristol,</h5><p>THE SHIP BETSEY. SEYMOUR HOOD, Master; IS a good vessel, well accommodated for passengers… For freight or passage apply to THOMAS CLIFFORD and SONS, or said master on board, at their wharf.</p><p class="ad__src">Pennsylvania Packet, Philadelphia, 1773</p></div>
+        <div class="ad"><h5>Clock and Watch-Maker,</h5><p>MOST respectfully informs the public, that he lives near the new court-house, at the sign of the Buffalo, where he carries on the clock and watch making business, in all its various branches.</p><p class="ad__src">Kentucky Gazette, 1789</p></div>
+        <div class="ad"><h5>Lottery-Office</h5><p>Thursday Morning, May 13, 1779. THERE are now in the Wheels of the United States Lottery the following Prizes, viz. 3 of 5000 Dollars, 40 of 1000, 268 of 500… PAUL FOOKS, Check Clerk.</p><p class="ad__src">Pennsylvania Packet, 1779</p></div>
+        <div class="ad ad--img"><h5>Strayed</h5><img class="cut cut--fr cut--m" src="assets/eng/eng_horse_v1.png" alt=""><p>from near Shannon's mill, some time in August last, a small bay mare… had on when she went away a large new bell…</p><p class="ad__src">Kentucky Gazette, 1790</p></div>
+        <div class="ad ad--img"><h5>Snuff.</h5><img class="cut cut--fl cut--s" src="assets/eng/eng_tobacco_v1.png" alt=""><p>STANDLEY and SYNG, Have for sale at their STORE in Market-street, between Fourth and Fifth-streets, and two doors above the Black Horse, wholesale and retail; OLD Jamaica spirits; West-India, New-England, and Philadelphia rum; geneva, molasses, loaf and lump sugars…</p><p class="ad__src">Pennsylvania Packet, 1773</p></div>
+        <div class="ad ad--img"><h5>Teas and Indigo,</h5><img class="cut cut--fr cut--s" src="assets/eng/eng_teacup_v1.png" alt=""><p>TO BE SOLD BY RICHARD BACHE, At his store on the south side of Market-street, between Third and Fourth-streets; BESIDES his constant supply of Madeira, Lisbon, Claret, Frontiniac, Sherry, Mountain, Rum, Spirits, Brandy…</p><p class="ad__src">Pennsylvania Packet, 1774</p></div>
+        <div class="ad ad--img"><img class="cut cut--top cut--m" src="assets/eng/eng_stage_wagon_v1.png" alt=""><h5>Stage Waggon</h5><p>from Richard Somers's, on Great Egg harbour, to go to Samuel Cooper's ferry, opposite the city of Philadelphia, for the conveniency of passengers… It sets off from said Somers's on Monday.</p><p class="ad__src">Pennsylvania Packet, 1775</p></div>
+        <div class="ad"><h5>Dancing and Fencing.</h5><p>MR. PIKE, Ten years a teacher in Charleston, South-Carolina, is arrived, and purposes… to open his SCHOOL for the tuition of young LADIES and GENTLEMEN.</p><p class="ad__src">Pennsylvania Packet, 1774</p></div>
+        <div class="ad"><h5>Strayed or Stolen,</h5><p>On Monday morning last, from the City-Tavern, A LARGE thick headed Spanish Pointer Dog, with dark liver coloured ears, two large spots of the same colour on his back…</p><p class="ad__src">Pennsylvania Packet, 1774</p></div>
+        <div class="ad ad--img"><img class="cut cut--top cut--l" src="assets/eng/eng_brick_house_v1.png" alt=""><h5>Vendue,</h5><p>On the twenty-sixth day of this instant, A VALUABLE Plantation situate in the township of Buckingham, Bucks county, containing about 150 acres of land…</p><p class="ad__src">Pennsylvania Packet, 1774</p></div>
+        <h4 class="sec-t">Invalids</h4>
+        <div class="ad"><h5>War Department,</h5><p>August 1st, 1793. INFORMATION is hereby given to all the Military Invalids of the United States, that the sums to which they are intitled for six months of their annual pension, from the 4th day of March last, and which will become due on the 5th of September next, will be paid on the said day by the Commissioners of the Loans, within the States respectively under the usual regulations. By Command of the PRESIDENT of the UNITED STATES. H. KNOX, Secretary at War.</p><p class="ad__src">Gazette of the United-States, 1793</p></div>
+        <div class="ad"><h5>In Senate,</h5><p>The petition of Robert Connelly was presented and read, praying to be inserted in the list of invalid pensioners. Ordered, That this petition be referred to the secretary for the department of war to consider and report thereon to the Senate.</p><p class="ad__src">Gazette of the United States, Philadelphia, 1794</p></div>
+        <div class="ad"><h5>A genteel Fallback Chaise,</h5><p>TO BE SOLD CHEAP FOR English or West-India GOODS, OR Part CERTIFICATES. Enquire of the Printer.</p><p class="ad__src">New-Hampshire Gazette, Portsmouth, 1786</p></div>
+        <div class="ad"><h5>To be Lett,</h5><p>A LARGE commodious HOUSE, suitable for a Tavern or Boarding House, with a Barn, Garden, and every other convenience. For further Particulars Inquire of JONATHAN WARNER.</p><p class="ad__src">New-Hampshire Gazette, Portsmouth, 1785</p></div>
+        <div class="ad"><h5>Genteel Boarding,</h5><p>FOR three or four Gentlemen, in a small family in Market-Street, For further particulars apply to the printer hereof.</p><p class="ad__src">New Hampshire Gazette, Portsmouth, 1799</p></div>
+      </aside>
+
+      <div class="center">
+      <section class="reader2">
+        <h2 class="reader2__t">To the Reader</h2>
+        <h2 class="reader2__s">The Cost of Living in a Time of Revolution</h2>
+        <p>War changed more than borders and governments. It disrupted trade, altered the value of money, and affected the price and availability of everyday goods.</p>
+        <p>This edition examines the economic life of the Revolutionary era, from the marketplace to the household, and the people who lived through it.</p>
+      </section>
+
+      <div class="ed-zone">
+
+      <section class="col--lead" id="z-money">
+        <h3 class="head zt" data-z="money">I · The Money <span class="zo">Open ›</span></h3>
+        <div id="money"></div>
+        <div id="money-coins" hidden></div>
+      </section>
+
+      <section class="col col--mid" id="z-market">
+        <h3 class="head zt" data-z="market">II · Prices Current <span class="zo">Open the full list ›</span></h3>
+        <h2 class="lead" id="lead"></h2>
+        <p class="deck" id="deck"></p>
+        <div class="market">
+          <div class="rec-wrap"><p class="strike-hint" id="strike-hint"></p><div class="receipt" id="rec"></div><button type="button" class="rec-more" data-z="market">Open the full receipt ›</button></div>
+          <div class="basket">
+            <h4 class="sec-t">Your Market</h4>
+            <div class="big" id="big"></div>
+            <p id="bt"></p>
+            <p class="small" id="lo"></p>
+            <div class="picks" id="picks-box">
+              <h4 class="picks__t">Compare goods, period by period</h4>
+              <p class="picks__how">Choose up to <b>two</b> goods (or click a price in the list).</p>
+              <div class="dd" id="picks"></div>
+            </div>
+            <div class="hist" id="hist"></div>
+          </div>
+        </div>
+      </section>
+
+          <details class="yby" id="yby">
+            <summary><span class="yby__h">Year by Year</span><span class="yby__d">The yearly prices behind Prices Current: one or two goods, year after year, with their sources.</span><span class="yby__o">Open ▾</span></summary>
+            <section class="evo" id="z-evo">
+      <div class="evo__grid" id="evo-wrap">
+        <aside class="evo__side">
+          <h4 class="picks__t">Goods shown</h4>
+          <p class="picks__how">Choose up to <b>two</b> goods. Grey: not printed in this period.</p>
+          <div class="dd" id="picks2"></div>
+        </aside>
+        <div class="evo__charts">
+          <h3 class="head zt" data-z="evo"><span id="evo-title">Year by Year · Flour, US dollars per lb</span> <span class="zo">Open ›</span></h3>
+          <svg id="evo" viewBox="0 0 1000 300"></svg>
+          <div id="evo2-box" hidden><h3 class="head" id="evo2-title"></h3><svg id="evo2" viewBox="0 0 1000 300"></svg></div>
+        </div>
+      </div>
+      <p class="small evo-legend">Each point is the median of the prices printed in that year (○ some prices converted from local money, provisional). A gap means no list with this good survives for that year.</p>
+    </section>
+          </details>
+
+      <section class="col col--right" id="z-bread">
+        <h3 class="head zt" data-z="bread">III · The Assize of Bread <span class="zo">Open ›</span></h3>
+        <h4 class="kicker kicker--big">Weighed <i>by law</i></h4>
+        <div class="bread-wrap">
+          <div id="bread"></div>
+          <button type="button" class="rec-more" data-z="bread">Open the balance and every notice ›</button>
+        </div>
+        <!-- Bread detail panel -->
+        <div id="bread-detail" class="bread-detail" hidden></div>
+      </section>
+
+    <section class="pen4" id="pension-iv">
+      <h3 class="head zt" data-z="pen">IV · The Pension <span class="zo">Open ›</span></h3>
+      <h2 class="pen__title">Same pension, smaller basket</h2>
+      <p class="deck">A private disabled in the Revolution and granted a full invalid pension received $5 a month, $60 a year. The sum did not change until 1816. Prices did.</p>
+      <div id="pl"></div>
+      <details class="pen-detail"><summary>The account of a pensioner's necessaries ›</summary>
+    <section class="pen" id="pen" hidden>
+
+      <div class="pen__grid">
+        <div class="receipt pen__bill" id="pen-bill"></div>
+        <div class="pen__side">
+          <p class="pen__fig" id="pen-fig"></p>
+          <p class="pen__region" id="pen-region" hidden></p>
+          <div class="pen__notes">
+            <p class="small"><span class="pen__lab">Basket.</span> A minimal subsistence basket (Allen et al. 2011): for each person, a year's maize, beans or peas, a little meat and butter, soap, candles, lamp oil and firewood. Cloth is left out. A family is three persons, plus 5% for rent.</p>
+            <details class="pen__more" id="pen-more">
+              <summary>Method and sources</summary>
+            <p class="small"><span class="pen__lab">Method.</span> Prices are the medians of our printed price currents (wholesale), raised to shop prices with Allen et al.'s retail mark-ups: meat +78%, soap +58%, candles +40%, butter +31%, maize +25%. For beans and peas we also use +25% (our assumption). Firewood: Philadelphia household purchases and newspaper quotes compiled by Muller (2025), at 0.1 cord (2 million Btu) per person a year. Some lines rest on a single printed price. These are estimates for comparison, not what any family actually spent. Candles are only the lines that name candles; raw tallow is left out.</p>
+            <p class="small"><span class="pen__lab">Sources.</span> Robert C. Allen, Tommy E. Murphy and Eric B. Schneider, "The colonial origins of the divergence in the Americas: a labour market approach", IGIER Working Paper 402 (2011), basket and retail mark-ups. · Muller (2025), NBER Working Paper 33974, replication data: Philadelphia firewood (Benjamin Chew's receipt book; Pennsylvania Gazette; Independent Gazetteer). · U.S. Energy Information Administration: 1 cord of wood = 20 million Btu. · Prices: our price currents (historical newspapers, via Hugging Face; same sources as the rest of this edition).</p>
+            </details>
+          </div>
+          <p class="pen__partial" id="pen-partial" hidden>This basket is incomplete: our papers do not give usable prices for the goods in grey.</p>
+        </div>
+      </div>
+    </section>
+      </details>
+    </section>
+        </div>
+
+    <footer class="reader" id="sources">
+      <h3 class="head">Sources</h3>
+      <details class="sources-detail">
+        <summary>Sources</summary>
+        <p class="body">These pages show only what was printed and survives. The prices are wholesale prices printed in port for merchants, not what a family paid at the shop; about half were printed in pounds and shillings and converted to dollars (marked ≈). Notices in grey are real advertisements from the newspapers of the time, shown for the feel of the page; they are not data.</p>
+        <p class="body">Wholesale flour prices (monthly means, 1790–1861): Arthur H. Cole, <i>Wholesale Commodity Prices in the United States, 1700–1861: Statistical Supplement</i> (Harvard University Press, 1938); digital archive by Mario J. Crucini, Chris I. Telmer and Robert A. Margo, Center for Inflation and Price Research, Purdue University. <a href="https://business.purdue.edu/centers/center-for-inflation-and-price-research/data/united-states.php" target="_blank" rel="noopener">https://business.purdue.edu/centers/center-for-inflation-and-price-research/data/united-states.php</a></p>
+      </details>
+    </footer>
+
+      </div>
+
+      <aside class="col col--side">
+
+        <h4 class="sec-t">Shipping</h4>
+        <div class="ad ad--img"><img class="cut cut--top cut--m" src="assets/eng/eng_ship_v1.png" alt=""><h5>For London,</h5><p>The Brigantine HOPE, Capt. RICHARD MOORSOM; Mounting six carriage guns, is quite a new vessel, and a remarkable fast sailer… will sail in a few days, with or without convoy.</p><p class="ad__src">Royal Gazette, Charleston, 1782</p></div>
+        <div class="ad ad--img"><h5>For Charleston, South-Carolina,</h5><img class="cut cut--fr cut--s" src="assets/eng/eng_ships2_v1.png" alt=""><p>The SHIP BETSEY, Solomon Saltus, commander, WILL sail by the 10th of January. For Freight or Passage, (having elegant accommodations) apply to the commander on board, at the new long wharf, below the Fly-Market.</p><p class="ad__src">Daily Advertiser, New York, 1787</p></div>
+        <div class="ad"><h5>For Liverpool,</h5><p>The SHIP HARRIET, Alexander M'Dougal, Master, HAVING elegant accommodations for passengers, and will sail about the 10th inst. For terms of passage, apply to the Capt. on board, at Van Zandt's Wharf.</p><p class="ad__src">Daily Advertiser, New York, 1788</p></div>
+        <div class="ad"><h5>Entered Inwards.</h5><p>Snow Queen, Joseph Lightbourn, from Turk's Island. Schooner Buckskin, Francis Allen, Edenton, North Carolina. Slope Industry, John Darrah, Jamaica.</p><p class="ad__src">South-Carolina Gazette, 1784</p></div>
+        <h4 class="sec-t">Books</h4>
+        <div class="ad ad--img"><h5>Books,</h5><img class="cut cut--fl cut--m" src="assets/eng/eng_book_v1.png" alt=""><p>consisting of Divinity, Law, History, School, Music, Copper-plate Copies, &amp;c. A large assortment of Ladies' Morocco, Stuff, Leather Shoes and Slippers, all of which will be sold low for Cash.</p><p class="ad__src">Kentucky Gazette, 1798</p></div>
+        <div class="ad"><h5>Just Published,</h5><p>The Kentucky Almanac, For the year of our Lord 1799.</p><p class="ad__src">Kentucky Gazette, 1799</p></div>
+                <h4 class="sec-t">Shipping</h4>
+        <div class="ad"><h5>For London,</h5><p>(To sail in ten days) The BRIG BETSEY, THOMAS MESNARD, Master, Lying at Lefferts' wharf, has good accommodations for passengers… For freight or passage apply to the Captain on board.</p><p class="ad__src">New-York Packet, 1787</p></div>
+        <h4 class="sec-t">Books &amp; Maps</h4>
+        <div class="ad"><h5>Auction of Books,</h5><p>Consisting of History, Divinity, and Miscellaneous Literary Entertainment, is intended by ROBERT BELL, BOOKSELLER and AUCTIONEER, at the Universal Library in Third-street.</p><p class="ad__src">Pennsylvania Packet, 1774</p></div>
+        <div class="ad"><h5>Just Published,</h5><p>A NEW IMPRESSION of William Scull's MAPS of the STATE OF PENNSYLVANIA. On a Neat White Paper.</p><p class="ad__src">Pennsylvania Packet, 1781</p></div>
+        <div class="ad"><h5>Book-Store</h5><p>in Market-street, has just Opened a large and valuable COLLECTION of BOOKS, (London Editions) which will be Sold very Cheap.</p><p class="ad__src">Pennsylvania Packet, 1782</p></div>
+        <div class="ad ad--img"><h5>Almanacks,</h5><img class="cut cut--fr cut--s" src="assets/eng/eng_candle_v1.png" alt=""><p>For the YEAR 1780, TO BE SOLD BY JOHN DUNLAP.</p><p class="ad__src">Pennsylvania Packet, 1779</p></div>
+        <h4 class="sec-t">Goods</h4>
+        <div class="ad"><h5>Just Imported</h5><p>BY EDWARD BATCHELOR, IN SECOND-STREET, A LARGE quantity of 7-8 and yard wide Irish linens, with an assortment of chintzes and printed linens, which he will sell on the lowest terms for cash only.</p><p class="ad__src">Pennsylvania Packet, 1774</p></div>
+        <div class="ad"><h5>Lost,</h5><p>on Friday evening last, between the Wheat-Sheaf on the Bristol Road and Philadelphia, a very neat FOWLING PIECE…</p><p class="ad__src">Pennsylvania Packet, 1774</p></div>
+        <div class="ad ad--img"><img class="cut cut--top cut--m" src="assets/eng/eng_barrel_sack_v1.png" alt=""><h5>Just Imported</h5><p>and to be SOLD by ROBERT CALDWELL, On MEASE'S Wharf, RUM, WINE, Loaf and Muscovado Sugar, Coffee and Cocoa, Best Allum Salt, Cordage assorted, Sail Cloth…</p><p class="ad__src">Pennsylvania Packet, 1780</p></div>
+        <div class="ad ad--img"><h5>Public Vendue,</h5><img class="cut cut--fl cut--s" src="assets/eng/eng_goods_v1.png" alt=""><p>On HANCOCK'S Wharf, 400 Bales of excellent Cotton, 200 Hogsheads of Sugar, 30 ditto of Coffee, and a Variety of other Articles too tedious to mention. J. RUSSELL, Auctioneer.</p><p class="ad__src">New-England Chronicle, Boston, 1776</p></div>
+        <div class="ad"><h5>Dry Goods,</h5><p>groceries, Iron mongery, Saddlery and Queens ware, which they will exchange for Bear, otter, beaver, Raccoon and Fox skins, country made linen and Sugar.</p><p class="ad__src">Kentucky Gazette, 1792</p></div>
+        <div class="ad"><h5>School.</h5><p>MRS. GRAY returns her grateful acknowledgements to her friends for their past favors… Her school will commence for the ensuing season on the fifteenth of April at five pounds per quarter.</p><p class="ad__src">Kentucky Gazette, 1798</p></div>
+        <div class="ad"><h5>Dancing School.</h5><p>William B. Peters, INFORMS the ladies and gentlemen of Portland, that the first quarter of his evening dancing school will expire on the 8th of June next.</p><p class="ad__src">Jenks's Portland Gazette, 1799</p></div>
+        <div class="ad ad--img"><h5>To Be Let,</h5><img class="cut cut--fr cut--m" src="assets/eng/eng_house2_v1.png" alt=""><p>A Commodious DWELLING-HOUSE, situated in Back-street, containing four rooms on the ground floor; together with convenient out-houses, a good garden, and a well of excellent water. Inquire of the Printer.</p><p class="ad__src">Jenks's Portland Gazette, 1799</p></div>
+        <div class="ad"><h5>Lost</h5><p>…a silver watch on the Hickman road…</p><p class="ad__src">Kentucky Gazette, 1791</p></div>
+        <div class="ad"><h5>Stolen</h5><p>from the subscriber on the night of the 13th inst, a bay HORSE, four years old past, with a star in his forehead…</p><p class="ad__src">Connecticut Courant, 1777</p></div>
+        <div class="ad ad--img"><h5>John Ewing, Baker,</h5><img class="cut cut--fl cut--s" src="assets/eng/eng_loaf_v1.png" alt=""><p>requests all persons indebted to him to make immediate payment… December 12, 1781.</p><p class="ad__src">1781</p></div>
+        <h4 class="sec-t">Acts &amp; Notices</h4>
+        <div class="ad"><h5>An Act,</h5><p>…That no commissioned officer, who has received commutation of half pay, shall be paid a pension, as an invalid… Approved, March 21, 1795. George Washington.</p><p class="ad__src">The Mirrour, Concord, 1795</p></div>
+        <div class="ad"><h5>Boarding House.</h5><p>Joseph Adams, WOULD inform the public and his friends in the country in particular, That he has opened a BOARDING-HOUSE in Centre-Street, near Mill-Bridge. Where is good Stabling for Horses. Every attention will be paid to those who favor him with his company, and on as reasonable terms as the times will possibly admit.</p><p class="ad__src">New Hampshire Gazette, Portsmouth, 1795</p></div>
+        <div class="ad"><h5>The University.</h5><p>Boarding can be had with Mr. Welch at the University… paid half yearly in advance, the students furnishing their own bedding, washing, wood and candles.</p><p class="ad__src">Kentucky Gazette, Lexington, 1800</p></div>
+        <div class="ad"><h5>Music,</h5><p>…when parents send their daughters to boarding schools, either in Boston or New-York, they pay 4 dollars entrance, and 4 shillings each lesson. His terms will be two dollars entrance, and 2/6 a lesson. He tunes instruments for 2 dollars.</p><p class="ad__src">New Hampshire Gazette, Portsmouth, 1798</p></div>
+      </aside>
+    </div>
+    <p class="motto">A Nation in Debt, A People in Resilience</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="data/receipts_v2.js"></script>
+  <script src="data/market_summary_v1.js"></script>
+  <script src="data/bread_v2.js"></script>
+  <script src="data/bread_estimated_v3.js"></script>
+
+  <script src="assets/bread_balance_v41.js"></script>
+  <script src="assets/bread_detail_v41.js"></script>
+  <script src="data/pensions_v4.js"></script>
+  <script src="assets/edition_v41.js"></script>
+  <script src="assets/masthead_v9.js"></script>
+  <script src="assets/money_v11.js"></script>
+  <script src="assets/money_v41.js"></script>
+  <script src="assets/news_v16.js"></script>
+  <script src="assets/zoom_v9.js"></script>
+  <script src="assets/per_v16.js"></script>
+  <script src="assets/pension_v40.js"></script>
+  <script src="assets/top_v24.js"></script>
+  <script>
+    // Year by Year opens folded: draw its charts again when the reader opens it
+    document.getElementById('yby').addEventListener('toggle', e => { if (e.target.open && window.EditionState) window.EditionState.updateEdition(); });
+  </script>
+  <script src="assets/tour_v7c.js"></script>
+  <script src="assets/fit_v43.js"></script>
+  <script src="assets/fix_v43b.js"></script>
+  <script src="assets/fix_v43c.js"></script>
+  <script src="assets/welcome_v1.js"></script>
+  <script src="assets/fix_v41b.js"></script>
+  <script src="assets/fix_v41c.js"></script>
+</body>
+</html>

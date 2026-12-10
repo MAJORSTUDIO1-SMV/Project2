@@ -1,0 +1,4 @@
+/* money_v24.css (2026-12-06) — over money_v21.css: lines keep inside their column (half joe ran over the margin) */
+.mc-l { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
+.mc-l span:first-child { overflow-wrap: anywhere; }
+.mc-img img { filter: drop-shadow(0 1px 0 rgba(36, 28, 20, .12)); }

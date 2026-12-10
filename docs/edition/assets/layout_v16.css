@@ -1,0 +1,94 @@
+/* layout_v16.css (2026-12-05) — edition_v16 over edition_v16.css: section menu, top bands, edition bar, engravings, Year by Year folded, IV The Pension. */
+html { scroll-behavior: smooth; }
+#z-money, #z-market, #z-bread, #pension-iv, #news, #sources { scroll-margin-top: 130px; }
+.mast__ed { border-bottom: 0; }
+
+/* section menu */
+.secnav { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); border-bottom: 3px double var(--rule); margin-top: 6px; }
+.secnav a { flex: 1; text-align: center; font-family: var(--label); font-size: var(--fs-note); letter-spacing: .06em; color: var(--blue); text-decoration: none; padding: 8px 6px; }
+.secnav a + a { border-left: 1px solid var(--rule); }
+.secnav a:hover { text-decoration: underline dotted; }
+
+/* top bands: the whole width */
+.band { display: grid; align-items: center; border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.band > * { padding: 0 22px; min-width: 0; }
+.band > * + * { border-left: 1px solid var(--rule); }
+.band > :first-child { padding-left: 0; } .band > :last-child { padding-right: 0; }
+.band--reader { grid-template-columns: 250px minmax(0, 1fr) 320px; }
+.band--explore { grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1fr) 250px; border-bottom: 3px double var(--rule); }
+.band__img .eng { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+.band__reader { text-align: center; }
+.band__t { font-family: var(--display); font-weight: 400; font-style: italic; font-size: var(--fs-h2); margin: 0 0 8px; }
+.band__reader p { margin: 0 auto 6px; max-width: 48em; }
+.band__how ol { margin: 4px 0 0; padding-left: 1.3em; } .band__how li { margin: 0 0 6px; }
+.band__lab p { font-size: var(--fs-note); margin: 4px 0 0; }
+.band__map .map { max-height: 300px; }
+.band__per .mast__per { justify-content: flex-start; padding: 0; }
+.band .sec-t { margin-top: 0; }
+
+/* edition bar: region and period, from Prices Current to the Pension */
+.ed-bar .per-pick { display: inline-flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
+.ed-bar .per-pick button { font: inherit; font-family: var(--display); font-size: var(--fs-body); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--blue); cursor: pointer; padding: 2px 4px; }
+.ed-bar .per-pick button.on { color: var(--red); border-bottom-color: var(--red); }
+.ed-bar .per-pick button:disabled { color: var(--ink-3); cursor: default; }
+
+/* engravings: one small size, like the stock cuts of the papers */
+.news__it img { width: auto; max-width: 100%; height: 84px; object-fit: contain; display: block; margin: 6px auto 4px; }
+.ad--cut .eng { display: block; height: 70px; width: auto; max-width: 100%; margin: 4px auto; }
+
+/* Year by Year: folded editorial feature */
+.yby { margin: 22px 0; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); }
+.yby > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 8px 0; }
+.yby > summary::-webkit-details-marker { display: none; }
+.yby__h { font-family: var(--label); font-size: var(--fs-sec); letter-spacing: .08em; }
+.yby__d { font-style: italic; color: var(--ink-2); font-size: var(--fs-note); }
+.yby__o { font-family: var(--label); color: var(--blue); }
+.yby[open] .yby__o { font-size: 0; } .yby[open] .yby__o::after { content: 'Close ▴'; font-size: var(--fs-body); }
+.yby .evo { margin: 6px 0 14px; border-top: 0; }
+
+/* IV · The Pension */
+.pen4 { margin-top: 30px; }
+.pen4 > .sec-t { margin-top: 18px; }
+.pb-goods { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+.pb-g { margin: 0; padding: 6px 8px; text-align: center; }
+.pb-g + .pb-g { border-left: 1px dotted var(--ink-3); }
+.pb-g img, .pb-g__none { display: block; height: 80px; width: auto; max-width: 100%; margin: 0 auto 4px; object-fit: contain; }
+.pb-g__none { width: 60px; border: 1px dashed var(--ink-3); }
+.pb-g figcaption { display: grid; font-size: var(--fs-note); line-height: 1.25; }
+.pb-g figcaption b { font-weight: 400; font-family: var(--label); }
+.pb-g figcaption span { font-size: var(--fs-chart); color: var(--ink-2); }
+.pb-g .pb-g__p { font-family: var(--display); font-size: var(--fs-sec); color: var(--ink); }
+.pb-g--off { opacity: .45; }
+.pb-total { grid-column: 1 / -1; text-align: center; margin: 6px 0 0; }
+.pb-total b { font-family: var(--display); font-weight: 400; font-size: var(--fs-h2); }
+.pb-soldiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
+.pb-s { margin: 0; padding: 0 22px; text-align: center; }
+.pb-s + .pb-s { border-left: 1px solid var(--rule); }
+.pb-s__fig { position: relative; display: inline-block; height: 330px; }
+.pb-s__fig img { height: 100%; width: auto; display: block; }
+.pb-m { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--red); border: 2px solid var(--paper); box-shadow: 0 0 0 1.5px var(--red); }
+.pb-m--ns { background: rgba(244, 237, 218, .7); border: 3px dashed var(--red); box-shadow: none; }
+.pb-m--key { position: static; display: inline-block; margin: 0 4px; vertical-align: middle; width: 12px; height: 12px; }
+.pb-s figcaption p { margin: 0 0 5px; }
+.pb-s__rank { font-family: var(--label); letter-spacing: .08em; border-top: 3px double var(--rule); padding-top: 6px; }
+.pb-s__name { font-family: var(--display); font-size: var(--fs-h2); line-height: 1.1; }
+.pb-s__name span { display: block; font-family: var(--text); font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); }
+.pb-s__where { font-family: var(--label); font-size: var(--fs-note); color: var(--red); }
+.pb-s__q { font-style: italic; font-size: var(--fs-note); line-height: 1.35; border-top: 1px dotted var(--ink-3); border-bottom: 1px dotted var(--ink-3); padding: 6px 0; }
+.pb-s__frac { font-size: var(--fs-note); }
+.pb-s__n { font-family: var(--display); font-size: var(--fs-h1); line-height: 1; color: var(--red); margin-top: 6px !important; }
+.pb-s__nl { font-size: var(--fs-note); font-style: italic; color: var(--ink-2); }
+.pb-s__src { color: var(--blue); text-decoration: none; border-bottom: 1px dotted var(--blue); font-size: var(--fs-note); }
+.pb-key, .pb-note { text-align: center; max-width: 60em; margin: 8px auto 0; }
+.pen-detail { margin-top: 14px; border-top: 1px solid var(--rule); }
+.pen-detail > summary { cursor: pointer; font-family: var(--label); color: var(--blue); padding: 8px 0; list-style: none; text-align: center; }
+.pen-detail > summary::-webkit-details-marker { display: none; }
+.pen-detail .pen { margin-top: 0; border-top: 0; }
+
+@media (max-width: 1100px) {
+  .band--reader, .band--explore { grid-template-columns: minmax(0, 1fr); }
+  .band > * { padding: 10px 0; } .band > * + * { border-left: 0; border-top: 1px solid var(--rule); }
+  .pb-goods { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pb-soldiers { grid-template-columns: minmax(0, 1fr); }
+  .pb-s + .pb-s { border-left: 0; border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 14px; }
+}

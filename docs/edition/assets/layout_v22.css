@@ -1,0 +1,17 @@
+/* layout_v22.css (2026-12-06) — top row: How to Explore | map + legend (region) | the edition bar (period as text, newspaper style) | engraving */
+.band--edition2 { display: grid; grid-template-columns: 250px minmax(0, 1.3fr) minmax(0, 1fr) 190px; align-items: center; border-bottom: 3px double var(--rule); padding: 10px 0; }
+.band--edition2 > * { padding: 0 20px; min-width: 0; }
+.band--edition2 > * + * { border-left: 1px solid var(--rule); }
+.band--edition2 > :first-child { padding-left: 0; } .band--edition2 > :last-child { padding-right: 0; }
+.band--edition2 .how2 { margin: 0; }
+.ed-pick { text-align: center; }
+.ed-pick__t { font-family: var(--label); font-weight: 400; font-size: 22px; letter-spacing: .08em; margin: 0 0 6px; display: flex; gap: 12px; align-items: center; }
+.ed-pick__t::before, .ed-pick__t::after { content: ''; flex: 1; border-top: 1px solid var(--rule); }
+/* the edition bar, now still, in the top row */
+.ed-pick .ed-bar { position: static !important; border: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important; margin: 0 !important;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--fs-body); }
+.ed-pick .ed-bar .ed-bar__h { display: none; }
+.ed-pick .ed-bar .mast__date { font-size: 20px !important; }
+.ed-pick .per-pick { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
+.ed-pick .per-pick button { font-size: 19px !important; }
+.band--edition2 .band__img .eng { width: 100%; max-height: 150px; object-fit: contain; }

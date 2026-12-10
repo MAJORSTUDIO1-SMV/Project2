@@ -1,0 +1,7 @@
+/* fix_v43d.css (2026-12-09, Claude chat) · Bread on the page: the loaf row was under the white fade at the bottom of the section. The section now ends after the loaf row (no fade); the long source list shows only when the bread is opened large. */
+.bread-wrap { max-height: none; }
+.bread-wrap::after { display: none; }
+.bread-wrap #bread > .src { display: none; }
+.z-in .bread-wrap #bread > .src { display: block; }
+.bread-wrap { padding-bottom: 58px; }
+.z-in .bread-wrap { padding-bottom: 0; }

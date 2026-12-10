@@ -1,0 +1,3 @@
+/* bread_v25.css (2026-12-06) — the balance never wider than this, so the bread stays the subject */
+.bb-scale svg { display: block; width: 100%; max-width: 520px; margin: 0 auto; }
+.bb-scale svg { overflow: visible; }

@@ -1,0 +1,45 @@
+/* layout_v18.css (2026-12-06) — the top of Sara's new sketch: dateline row, masthead in capitals, menu, ornament;
+   map + legend | Select your Edition | engraving; To the Reader at the head of the centre; How to Explore boxed at the head of the right column. */
+.mast__top { font-size: var(--fs-body); font-style: italic; border-bottom: 1px solid var(--rule); padding: 2px 0 4px; }
+.mast__dl { font-style: italic; font-family: var(--display); font-size: 20px; }
+.mast__title { font-family: var(--display) !important; font-variant: small-caps; letter-spacing: .02em; font-size: 92px !important; line-height: 1; margin: 8px 0 6px !important; }
+.secnav { border-top: 1px solid var(--rule); border-bottom: 3px double var(--rule); margin-top: 0; }
+.secnav a { font-variant: normal; font-size: 21px; padding: 7px 4px; }
+.orn { text-align: center; font-size: 22px; line-height: 1; margin: -12px 0 0; position: relative; }
+header .orn span, header .orn { color: var(--ink); }
+header .orn { background: none; }
+/* the edition row */
+.band--edition { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 300px; border-bottom: 3px double var(--rule); padding: 10px 0; }
+.ed-map { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 14px; align-items: center; }
+.ed-map .map { max-height: 210px; width: 100%; }
+.ed-map .map__cap { margin: 2px 0 0; text-align: center; }
+.maplegend { list-style: none; margin: 0; padding: 0; }
+.maplegend li { display: flex; align-items: center; gap: 10px; padding: 5px 0; cursor: pointer; color: var(--blue); font-size: var(--fs-body); }
+.maplegend li:hover { text-decoration: underline dotted; }
+.maplegend i { display: inline-block; width: 30px; height: 18px; border: 1px solid var(--ink); background: var(--paper); }
+.maplegend li.on { color: var(--red); }
+.maplegend li.on i { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, var(--paper) 1px 5px); }
+.ed-select { text-align: center; }
+.ed-select__t { display: flex; align-items: center; gap: 14px; font-family: var(--label); font-weight: 400; font-size: 24px; letter-spacing: .08em; margin: 0 0 10px; }
+.ed-select__t::before, .ed-select__t::after { content: ''; flex: 1; border-top: 1px solid var(--rule); }
+.ed-select__two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ed-select__two label { display: grid; gap: 6px; }
+.ed-select__two .sec-t { border: 0; margin: 0; font-size: 20px; }
+.ed-select .topsel { font-size: 20px; padding: 8px 10px; }
+.ed-select .orn { margin: 12px 0 0; border-top: 1px solid var(--rule); padding-top: 0; }
+.band--edition .band__img .eng { max-height: 170px; }
+/* To the Reader, head of the centre */
+.reader2 { text-align: center; border-bottom: 1px solid var(--rule); padding: 4px 0 12px; }
+.reader2__t { font-family: var(--label); font-weight: 400; font-size: 40px; letter-spacing: .12em; margin: 0; }
+.reader2__s { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 32px; margin: 2px 0 10px; }
+.reader2 p { max-width: 44em; margin: 0 auto 8px; font-size: 18px; }
+/* How to Explore, boxed, head of the right column */
+.how2 { border: 1px solid var(--rule); padding: 10px 12px 6px; margin-bottom: 14px; }
+.how2__t { font-family: var(--label); font-weight: 400; font-size: 21px; text-align: center; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.how2 ol { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.how2 li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; margin: 0 0 9px; font-size: var(--fs-note); }
+.how2 li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--ink-2); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 16px; }
+/* News, boxed heading, first in the left column */
+.col--left .news { margin-top: 0; }
+.col--left .news > .head { border: 1px solid var(--rule); padding: 8px 4px; font-size: 22px; line-height: 1.15; }
+.col--left .kicker { margin-top: 16px; }

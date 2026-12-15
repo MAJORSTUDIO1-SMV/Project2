@@ -5,6 +5,40 @@ Major Studio 1, Project 2 (PGDV 5200) · Sara Maria Vergara
 
 **Live page:** https://majorstudio1-smv.github.io/Project2/edition/
 
+## Abstract
+
+**Goals.** *The Daily Cost of Revolution* asks what money was worth to an ordinary family in the young United States, from the Revolutionary War to 1810. It follows four ideas through four sections of a period newspaper: the money people carried, inflation in market prices, shrinkflation in the legal loaf of bread, and the purchasing power of a disabled veteran's pension.
+
+**Methodology.** The page is built from historical sources in the Smithsonian's *Revolution Crossroads* datasets: Chronicling America newspapers (about 78,000 pages) and NARA Revolutionary War pension files. From the newspapers I extracted 3,089 dated price lines from price-current lists, counting reprints once, and 336 *Assize of Bread* notices from 8 cities. From the pension files I hand-coded 40 invalid-soldier entries. Prices printed in shillings were converted at each state's legal rate for the dollar and marked ≈. Prices were grouped by region (New England, Mid-Atlantic, South, with Britain for comparison) and by period, then compared with a minimum family basket (Allen, Murphy & Schneider 2011). Every figure on the page traces back to a printed source; nothing is invented, and estimates are labelled. Code and data are in `docs/edition/`.
+
+**Results.** An interactive newspaper edition: the reader picks a region and a period, and every price, coin and notice changes with that choice. A guided tour explains each section.
+- **The Money:** the collapse of Continental currency (*Not worth a Continental*).
+- **Prices Current:** a receipt of median prices, with the % change from one period to the next.
+- **The Assize of Bread:** because the price of a loaf was fixed by law, the loaf's weight shrank and grew with the price of flour.
+- **The Pension:** a fixed pension bought less over time. One veteran's $30 a year covered a full basket in the 1790s but only about ten months of it in 1800–1810.
+
+## Screenshots
+
+**1 · The full edition, war period**, and **5 · the same page in the 1790s**: choosing a region and a period redraws the whole page.
+
+<p>
+<img src="screenshots/01_full_page_war.png" width="400" alt="Full edition page, war period">
+<img src="screenshots/05_full_page_1790s.png" width="400" alt="Full edition page, 1790s">
+</p>
+
+**2 · The Money and Prices Current**: coins and bills with their dollar value, the receipt of median prices, and the % change.
+
+<img src="screenshots/02_money_and_prices_current.png" width="800" alt="The Money and Prices Current">
+
+**3 · The Assize of Bread**: a balance compares two bread notices; a row of loaves shows how much bread one cent bought.
+
+<img src="screenshots/03_assize_of_bread.png" width="800" alt="The Assize of Bread">
+
+**4 · The Pension**: three disabled veterans' yearly pensions measured against a minimum family basket.
+
+<img src="screenshots/04_pension.png" width="800" alt="The Pension">
+
+
 These are notes for whoever opens this repository: what the project is, where everything is, how I used AI, and where to see the process. The earlier version of this README (my notes from the first weeks, when I was still fighting with the tables) is kept in the history of this file and summarised in `docs/process_log.md`.
 
 ---
@@ -56,6 +90,7 @@ How I worked with the assistants (markdown first, not one-shot prompts):
 
 | Path | What |
 |---|---|
+| `screenshots/` | The 5 screenshots shown above. |
 | `docs/edition/` | **The final page** (GitHub Pages). `index.html` = edition_v43k. |
 | `PLAN.md` | The plan, from the first idea to the final spec. |
 | `docs/process_log.md` | Dated log of the whole process (Oct 31 – Dec 13). |

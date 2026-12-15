@@ -1,5 +1,8 @@
 # Process Log
 
+Dated log of the project, step by step. Oct 31 – Nov 4: one entry per instruction to Claude Code (data extraction). From Nov 5: one entry per milestone, summarised from the markdown files in `process/` (PROGRESS.md, DECISIONS.md, tasks, notes, chat hand-offs), where every step is written in full. Models: Claude Opus (Claude app, chat) and Claude Code v2.1.334 with nvidia/nemotron-3-ultra-550b-a55b:free (terminal). Not every page version is in the repository; the ones named here are the turning points.
+
+
 ## 2026-10-31 — Dataset Download
 **Instruction:** Check Python 3, create `.venv`, install `datasets` and `pandas`; download `visualizedata/price-currents-pages` (train split) and save as `raw/price_currents_pages.parquet` without modification.
 
@@ -405,3 +408,98 @@
 - Field-level suspect flagging: don't null entire row for one bad field
 - Scoring harness with field weights and passing threshold (≥90 gold, ≥75 acceptable)
 - Implementation in 6 phases, starting with multi-market and ditto handling
+
+---
+
+## 2026-11-05 → 11-07 — Database v28 and the first visualization plan
+**Instruction:** Merge the extracted prices (OCR tables, prose lists, prose ranges, prices read from page images), convert to US dollars at legal state rates, flag reprinted lists, build regional baskets; agree the visualization rules in `viz/DECISIONS.md` (v4).
+
+**Created/Changed:** `db/prices_with_usd_v28.csv` (13,813 rows; nothing deleted; every inference labelled), `db/baskets_by_region_v28.csv` (rule: ≥5 distinct observations and ≥3 years per region), `viz/DECISIONS.md`, `viz/STYLE.md`, `viz/PROGRESS.md`, `.claude/agents/price-viz.md`.
+
+**Found:** 53% of complete rows were reprints of the same list; ~54% of prices printed in dollars, ~46% converted (marked ≈). Only coffee, flour and sugar are in all four regional baskets.
+
+**Problems/Decisions:** Median, not mean (misread numbers). One receipt = region + city + month; zoom Periods → Years → Months. Missing products blurred, never invented.
+
+---
+
+## 2026-11-07 → 11-17 — Receipts explorer (explorer, story pages)
+**Instruction:** Steps 1–12 in `viz/PROGRESS.md`, one at a time: receipt v4, click chart of a product over time, explorer zoom buttons, period panel, map guide → my traced map (Procreate) → clickable map, scroll story, general baskets.
+
+**Created/Changed:** `viz/explorer.html`, `explorer_v2/v3.html`, `story_v1.html`, `viz/assets/receipt*.js`, `map_guide.html`, `map_drawing.jpg`.
+
+**Problems/Decisions:** rough.js lines removed from receipts (misaligned when fonts load). "Other ports" removed with the professor (Nov 21): too little data. Look of this stage: sea-blue page, hand-traced map, white receipts, typewriter prices (screenshots in `process/style_screenshots/`).
+
+---
+
+## 2026-11-18 → 11-26 — Assize of bread station
+**Instruction:** `bread/AGENT.md` + `bread/PROGRESS.md`: Phase 1 read only (does the data exist?), Phase 2 build the data, Phase 3 draw. "Do ONLY the next unchecked step, show evidence."
+
+**Created/Changed:** DuckDB search of the full newspaper corpus (6 parquet files, 1.77 GB, 77,793 pages); extractors v1–v6 (v5/v6 written and tested in chat, 47/47 tests); `viz/data/bread_v2.js`; `bread/tasks/view1_build.md`; `viz/bread_v1.html`.
+
+**Found:** our price database had no assize notices (all "loaf" = loaf sugar). Corpus: 638 assize pages → 336 notices from 8 cities. Sample checked against the page images; Philadelphia transcribed by hand.
+
+**Problems/Decisions:** several extractor versions broken by Claude Code → rebuilt in chat with tests. Bread prices kept in the local coin of the notice; flour price taken from the notice or the price current.
+
+---
+
+## 2026-11-25 → 11-30 — Pension files station
+**Instruction:** `pensions/AGENT.md` + `pensions/PROGRESS.md` (steps marked [Claude Code], [Claude chat] or [Me]).
+
+**Created/Changed:** dataset description (2,195,663 pages, 12 parquet files); pilot on one file (0006.parquet); `invalid_entries_v1.csv` (40 entries); 1820 property schedules parser v1/v2 (tests 24/24, 36/36); basket prices and unit conversions with sources; `pension_overview_v5`.
+
+**Found:** 40 invalid entries (34 New England, 4 Mid-Atlantic); my image check of 5 pages: OCR right on the pension fractions, wrong on some schedule values. Only Mid-Atlantic 1790s has a full priced basket.
+
+**Problems/Decisions:** Allen et al. (2011) basket used only for the pension section; incomplete baskets shown with missing goods in grey.
+
+---
+
+## 2026-12-01 → 12-03 — Critique and the newspaper edition (edition_v1 → v11)
+**Instruction:** Connect the edition sketch to the data in new files (`viz/tasks/edition_v1_build.md`, `edition_v2_market_chart.md`).
+
+**Found:** Critique by two professors (Dec 1): the receipt was confusing; keep the newspaper look, make it bigger, bread as the motivating story, less text.
+
+**Problems/Decisions:** Separate big pages looked like slides → rejected (v10–v11). Kept one dense front page + zoom on blue titles (v6–v9; v9 presented Dec 3). Money section with Webster's depreciation table; real period notices in the side columns; clickable = blue ink only.
+
+---
+
+## 2026-12-04 → 12-08 — My drawing, the pension and the tour (v12 → v40)
+**Instruction:** Follow my reference drawing for the layout (v23); pension with three soldiers by rank and my drawings (v31 mockup → v35–v37); welcome card and guided tour (five tour mockups → v39).
+
+**Created/Changed:** `layout_v16…v24.css`, `soldiers_v20.js`, `pension_v40.js`, `welcome_v1`, `tour_v5.js`; `pension_wounds_coded` (40 wounds hand-coded, OCR unchecked).
+
+**Problems/Decisions:** Dollar amounts of pensions computed by the legal rule (not written in the entries). v40 shown in class Dec 8.
+
+---
+
+## 2026-12-08 → 12-09 — v41: dollars, bread in cents, print version
+**Instruction:** Sticky bar with region/period selects; The Money in dollars only (then + ≈ today); bread in dollars ("oz for one cent"), loaf row; side columns quieter. Print versions (letter v41g, tabloid 11×17 v41h, printed Dec 9).
+
+**Problems/Decisions:** Continental figures not verified → left out. Edits by Claude Code started to fail because of the many layered files.
+
+---
+
+## 2026-12-09 → 12-10 — Tour, projector and bread fixes (v43 → v43i)
+**Instruction:** My list after projecting in class: the tour must work on every screen; dim the page around the explained part instead of the grey strip; region + period in one step; one click per step; receipt and % together; bread title not cut. Page: straight column rules; smaller bread boxes; correct the bread text; less empty space under the balance.
+
+**Created/Changed:** Claude Code's attempt (v42, tour_v6) broke the tour → abandoned; rebuilt in chat from tour_v5: `tour_v7*`, `fit_v43.js`, `fix_v43b…h`, `edition_v43…v43i`.
+
+**Found:** The projector problem came from old small-screen CSS rules still active while the page is scaled to 1,500 px.
+
+**Problems/Decisions:** Bread text changed (the price could change too): "The law set the price and weight of bread according to the price of flour…". "The same in every notice" → "in this notice" (false for Alexandria). Compare-goods chart: index (mockup A/B/C) built, then reverted to dollars (clearer). Tested at 1024–1920 px. Presented Dec 10 (v43i) with a 5-minute script that follows the tour.
+
+---
+
+## 2026-12-10 — Published
+**Created/Changed:** `docs/edition/` (101 files: only what edition_v43i uses; unused images left out). Missing loaf image found through the GitHub API and re-uploaded.
+
+---
+
+## 2026-12-13 — Period list and region legend fixed (v43k)
+**Found:** On the published page the period list was empty and the legend squares could not be clicked. Old timing bug (since v22): two scripts started on page "load" only if the engine already existed, but the engine waits for the map files from the internet; when the map is slow they never started.
+
+**Created/Changed:** `fix_v43k.js` waits for the engine, then draws the period buttons, marks the region and keeps both up to date; `edition_v43k.html`. Tested with the real map files (period clicks, legend clicks, top selects, tour).
+
+---
+
+## 2026-12-13 — Final hand-in
+**Created/Changed:** `README.md` (notes for the reader, AI use), `PLAN.md` (how the plan grew), this log updated, `process/` (markdown files used with the assistants).

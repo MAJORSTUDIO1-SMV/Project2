@@ -1,47 +1,81 @@
-# Price Currents: notes for Thiago
+# The Daily Cost of Revolution
 
-Hi Thiago! This is where I am with the price currents project. It's still messy and unfinished, so I wrote this to give you the context of the process. Feel free to change anything that helps.
+**Money, inflation, shrinkflation and purchasing power in American newspapers, 1770–1810**
+Major Studio 1, Project 2 (PGDV 5200) · Sara Maria Vergara
+
+**Live page:** https://majorstudio1-smv.github.io/Project2/edition/
+
+These are notes for whoever opens this repository: what the project is, where everything is, how I used AI, and where to see the process. The earlier version of this README (my notes from the first weeks, when I was still fighting with the tables) is kept in the history of this file and summarised in `docs/process_log.md`.
+
+---
+
+## What it is
+
+A newspaper-style edition about the cost of living for an ordinary family between 1770 and 1810. You choose a region and a period, and every price, coin and notice on the page changes with your choice. A guided tour (welcome card → *Take the tour*) walks through the four stories:
+
+| Section | Idea | What it shows |
+|---|---|---|
+| I · The Money | money | The coins and bills people carried and what each was worth in dollars then and today (CPI). In the war period: *Not worth a Continental*. |
+| II · Prices Current | inflation | A receipt of median household prices per region and period; *Your Market* (% change against the period before, recalculated when you strike goods out); one or two goods period by period. |
+| III · The Assize of Bread | shrinkflation | The law set the price and weight of bread by the price of flour. A balance compares two notices; a row of loaves shows the bread one cent bought, notice after notice. |
+| IV · The Pension | purchasing power | Three disabled veterans: their yearly pension against a minimum family basket (Allen et al. 2011) — *same pension, smaller basket*. |
+
+Side columns: news of each period, and real notices from the same newspapers.
+
+## Data
+
+- **Newspapers:** Chronicling America (Library of Congress), 1770–1810, through the Smithsonian's *Revolution Crossroads* datasets on Hugging Face (about 78,000 pages).
+  - **Price currents:** about 13,800 price lines extracted; 6,705 complete; 3,132 after keeping only the first printing of reprinted lists; 3,089 with a usable dollar value (used on the page).
+  - **Assize of bread:** 336 notices from 8 cities (Alexandria 136, Philadelphia 96, New York 60, Richmond 24, Charleston 14, Newport 3, Portland 2, Williamsburg 1).
+- **Pension files:** NARA Revolutionary War pension files (Revolution Crossroads, ~2.2 million OCR pages). 40 invalid-soldier entries coded by hand (rank, wound, fraction of a full pension). The dollar amounts are **computed** with the legal rule (enlisted full pension $5/month; officers half pay of rank), not written in the entries. Texts are OCR, still being checked against the images.
+- **Money:** prices printed in shillings converted at each state's legal rate for the Spanish dollar (NY 8s; PA/NJ/DE/MD 7s 6d; MA/ME/VA 6s); sterling at par 4s 6d to 1793, then *Historical Statistics of the US*. About 54% were printed in dollars; the converted ones are marked **≈**.
+- **Units:** barrels, bushels and hundredweights turned into pounds and quarts (only with a sourced factor; the printed unit stays visible).
+- **Basket:** Allen, Murphy & Schneider (2011), bare-bones basket for a family of three + 5% rent; Cole (1938) and Bezanson (1951) as checks.
+- Regions (New England, Mid-Atlantic, South, Britain for comparison) instead of single colonies, because many colonies have too few surviving prices.
+
+Rules I kept throughout: text exactly as printed; nothing invented (no number, unit or quote); inferences labelled; nothing deleted, only flagged; reprints counted once.
+
+## How I used AI
+
+| Model | Interface | What for |
+|---|---|---|
+| **Claude Opus** (Anthropic) | Claude app (chat), inside a Claude *Project* | Planning and design decisions, reviewing data and code, writing and testing some scripts and page files, mockups, the presentation script. |
+| **nvidia/nemotron-3-ultra-550b-a55b:free** (via OpenRouter) | **Claude Code v2.1.334**, terminal on my Mac | The heavy edits and the step-by-step data tasks, always from markdown task files (below). When it failed (it sometimes said things worked without testing them), the step was redone in the chat with tests. |
+| Vision-language OCR (VLM_OCR_1 / VLM_OCR_2, Chandra OCR) | — (already in the datasets) | The newspaper and pension texts I worked with were produced by the Smithsonian's OCR models, not by me. |
+| Gemini | chat | Named as the source of two currency rates (North Carolina, Georgia) in the database; marked unverified and **not used** on the page. |
+
+How I worked with the assistants (markdown first, not one-shot prompts):
+- **Rules files** the assistant reads before anything: `CLAUDE.md` (root), `process/bread/AGENT.md`, `process/pensions/AGENT.md`, `process/claude_agents/price-viz.md`, `process/viz/STYLE.md`.
+- **Plans and tasks:** `PLAN.md` (how the plan grew), `process/*/tasks/*.md` (one task file per build, numbered steps).
+- **Progress and decisions:** `process/*/PROGRESS.md` ("do ONLY the next unchecked step, show evidence, tick the box, add a log line") and `process/*/DECISIONS.md` (each choice with its reason and date).
+- **Notes:** `process/*/notes/` (search reports, verification against the page images).
+- **Chat hand-offs:** `process/chat_handoffs/` (the documents the chat wrote at the end of each session so the next one could continue).
+- Every step had to be tested (headless Chrome + console) and checked by me before the next one; I approved each Claude Code action manually.
 
 ## Where things are
 
-- `CLAUDE.md`: the rules I give Claude Code when it helps me with the code
-- `scripts/parse_tables_v2.py`: the program that reads the tables (my newest version)
-- `results/`: what that program produced
-- `table_blocks_md.json`: the 89 tables I use to test it
-- `schema/`: the columns I want in each of my two tables
-- `tests/`: my first attempt at answer keys to check the program against
-- `docs/process_log.md`: a diary of what I tried, step by step
-- the rest of `scripts/`: older steps (downloading, sorting pages, pilots)
+| Path | What |
+|---|---|
+| `docs/edition/` | **The final page** (GitHub Pages). `index.html` = edition_v43k. |
+| `PLAN.md` | The plan, from the first idea to the final spec. |
+| `docs/process_log.md` | Dated log of the whole process (Oct 31 – Dec 13). |
+| `process/` | The markdown files used with the assistants (rules, tasks, progress, decisions, notes, chat hand-offs). |
+| `CLAUDE.md` | Rules for Claude Code (data extraction). |
+| `scripts/`, `schema/`, `tests/`, `results/`, `db/` | Extraction scripts, table schemas, answer keys, first parser results, database. |
+| `docs/index.html`, `docs/sketches/` | Older published drafts and sketches (kept for the process). |
+| `Sketches/` | My drawings. |
 
-## My two tables
+## Iteration, in short
 
-1. **Goods prices**: one row per item, per market. Bread "assize" notices are marked separately, because the city set that price and it isn't a market price.
-2. **Financial quotes**: exchange rates, bank stocks, bank-note discounts and similar. I keep these apart on purpose.
+The look changed completely on the way: it started as a sea-blue **receipts explorer** with a hand-traced map ("Revolution Prices") and became a **newspaper of the period** after the critique. Screenshots and reasons: `PLAN.md` → *Visual style: how it changed and why*.
 
-## What happened in the first run
 
-I ran the program on the 89 tables.
+About 50 versions of the page (edition_v1 → edition_v43k). Only selected ones are described here (see `PLAN.md` and `docs/process_log.md`); not every version is in the repository. Big turns: receipts explorer (Nov) → professors' critique (Dec 1–2): keep a dense newspaper, make it bigger, bread as the motivating story → one front page with zoom (v6–v9) → separate pages tried and rejected (v10–v11) → layout from my drawing (v23) → pension with three soldiers (v35–v37) → guided tour (v39–v40, shown in class Dec 8) → dollars-only money, bread in cents, sticky bar (v41) → tour and projector fixes, bread layout, chart index tried and reverted to dollars (v43–v43i, presented Dec 10; v43k fixes the period list and region legend when the map loads slowly).
 
-- It found 1,705 goods prices and 31 financial rows. 284 things went to the "couldn't read" log.
-- Only 56 rows are ones I'm confident about (815 medium, 834 low). Most of the rest need a human to look at them. The ones to check are in `review_queue_v2.csv`.
-- About 1,550 rows have the price scale marked "unknown". On purpose: a plain "11" can be dollars or cents depending on the item.
-- The rules I'm following: I keep the text exactly as printed, I don't make up numbers or units, and if one value looks wrong I only blank that value, write down why, and flag the row. I don't delete anything.
+## Known limits
 
-## What's going wrong
-
-- Almost every table is laid out differently. Some have dollar and cent columns (Natchez 1802), some have "from / to" ranges (Boston 1803, Portland 1804), some have one dollar column (Cadiz 1800), and the 1792-93 ones look like they're in pounds, shillings and pence. Each one needs its own rules, and I only have a few.
-- Often the table doesn't say whether a price is in dollars or cents.
-- The OCR makes mistakes in numbers. Sometimes the high price is lower than the low price.
-- Before 1790, "dollars" could mean paper money or silver, and shillings were worth different amounts in different colonies. I haven't tried converting anything.
-- The answer key `tests/gold_v2.json` covers only three tables (Natchez, Boston first 10 rows, Cadiz first table). I wrote it from the text and then checked those rows against the newspaper images. `tests/gold_natchez_1802.json` is an older version with mistakes, and `scripts/parser_v2_plan.md` also has some mistakes.
-- For 62 of the 89 tables, the program uses a simpler fallback that works less well.
-
-- I checked three tables against the newspaper images (Natchez 1802, Boston 1803, Cadiz 1800), 38 observations. The parser found all of them. The OCR itself made mistakes: 6 wrong numbers (for example Cotton 28 read as 23, Beef 13 read as 73, Logwood 2 1/2 read as 24), plus a long s read as f. Details are in `tests/gold_v2.json`.
-- In the pounds/shillings/pence lists (Liverpool inside the Cadiz block), the OCR turns the s and d marks into fractions or extra digits ("51s" became "5 1/2", "20d a 22d" became "200 a 220"). `block_text` has the same problem, so I can't trust those numbers.
-- Dollars vs cents depends on which column a number sits in, and the OCR table loses that. In Boston, "Bacon 11 - 12" is cents (Cts. columns) and "Bread 4 - 5" is dollars, but they look the same in the text.
-- The OCR also moved prices into the item names in Natchez ("Tobacco, do. 3 to 4"). I fixed this one in the parser.
-- The text comes from a vision-language model (`OCR_run_ID` is VLM_OCR_1 or VLM_OCR_2; 1,922 and 829 blocks, no page has both), not classic OCR. `block_bbox` seems to be in the model's own image space, not the original page pixels: I tried cropping Natchez from the Library of Congress image with it and got a different part of the page.
-
-I'd really like your ideas on how to handle so many different layouts, and on the dollars-or-cents problem. Thank you!
-
-Sara
+- Few prices survive for some places and years (e.g. New England before 1795, the South in the 1790s); empty periods are disabled, not filled.
+- Prices are wholesale (price currents); only the pension basket adds retail markups.
+- 1800–1810 in the Mid-Atlantic rests on very few prices.
+- Pale loaves are estimated from the flour price where no bread notice survives.
+- Pension texts and many prices are OCR; only samples were checked against the images.

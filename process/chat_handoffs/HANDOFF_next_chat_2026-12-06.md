@@ -1,0 +1,18 @@
+# HANDOFF for the next chat (2026-12-06 ~12:00 NY) — read this first. Topic of the next chat: THE PENSION
+
+## Sara's rules (unchanged + learned this week)
+Spanish with her; page text English; SHORT answers; SAVE USAGE; new files only (never overwrite older versions); never touch raw/ or db/ (read-only ok); never invent numbers or texts presented as historical; ask before big changes ("dime primero"); when she gives a sketch, follow it closely; propose a static MOCKUP before big layout changes (that worked: front_page_mockup_v1). Test pages in headless Chrome in the cloud before delivering (playwright + /opt/pw-browsers chromium; d3 local at /opt/npm-tools/node_modules/d3; stage files from the Mac with device_stage_files).
+Folder: "$HOME/Documents/00. DATA VIZ/02. MAJOR STUDIO/PROJECT2/price_currents_v28/price_currents_project" (request access; device_bash there; python3 + node, no browser on the Mac VM).
+
+## Current page: viz/edition_v23.html (base v9 → v16–v23, see claude/edition_v16…v21_built docs)
+1500px newspaper sheet scaled to the window (top_v22.js). Top: dateline (live) · masthead · section menu · row after Sara's drawing (layout_v23.css): [How to Explore (numbers in circles) | "Your Edition" over two cells: Choose your region = map + legend | Choose your period = periods one per line (ed-bar with only per-pick shown; #dR #dP #dY #opts kept hidden for the engine) | ship engraving]. Three columns: left News of the Times (news_v16.js, engravings) + period text + notices with cuts (layout_v20.css); right notices with cuts; centre: To the Reader · I The Money (money_v21: War = Not worth a Continental; other periods = The Money in Your Pocket by region) · II Prices Current · Year by Year (folded) · III Assize of Bread · IV The Pension · Sources; motto.
+CSS stack: edition_v16.css, layout_v16…v23.css, pension_v14.css, money_v21.css. JS: edition_v9.js (engine), masthead_v9, money_v11 + money_v21, news_v16, zoom_v9, per_v16, soldiers_v20, top_v22.
+
+## THE PENSION — where it is (soldiers_v20.js, section #pension-iv)
+- Title "Same pension, smaller basket" + v9 deck; basket goods row with Sara's drawings (maize, beans/peas, meat, butter, soap, candles, lamp oil, firewood) and the edition's prices + total (window.PENSIONS, pensions_v2.js; Allen et al. 2011 basket, family of 3 + 5% rent).
+- "Three soldiers": Oswald Kesselbach (Private, PA, 8 bayonet wounds, one-half → $30/yr), Joshua Lovejoy (Sergeant, NH, 2 musket balls right foot, one-half → $30/yr), Josiah Spalding (Lieutenant, CT, cannon ball, knee/calf, one-half → $80/yr); Sara's rank drawings (assets/pension/rank_*_v2.png, background removed) with wound marks (approximate places), quote, fraction, $/yr, family baskets a year (1.06 / 1.06 / 2.82 in Mid-Atlantic 1790s). The account (receipt) as a <details>.
+- Data: pensions/data/invalid_wounds_coded_v1.csv (40 entries; rank, fraction, $ computed, cause, injuries, body parts; OCR, needs_image_check). Dollar rule: enlisted full $5/month; officers half pay of rank (lieutenant $26 2/3, captain $40 → full $13.33 / $20), fractions proportional (1785 resolutions; 1806 act; pay table 27 May 1778). See claude/pension_wounds_coded_2026-12-05.md.
+- Sara 2026-12-05: "para lo de las pensiones hacen falta muchas cosas" — ASK HER FIRST what is missing. Known open points: check wound mark places with her; check the 40 texts against the NARA images; maybe a different trio (e.g. three different fractions); captain drawing exists (rank_captain_v2.png) unused; front-page mockup showed the pension as a compact strip.
+
+## Other pending
+South Carolina rate (32s6d legal 1775, later unverified) left out of The Money; compare today's dollars with MeasuringWorth; more Philadelphia/NY notices (corpus search on the Mac).

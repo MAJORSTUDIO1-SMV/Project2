@@ -110,7 +110,7 @@ The plan as a whole: [PLAN.md](PLAN.md). Between chat sessions the chat wrote a 
 | Path | What |
 |---|---|
 | `screenshots/` | The 5 screenshots shown above. |
-| `docs/edition/` | **The final page** (GitHub Pages). `index.html` = edition_v45 (same page as v44, code joined into one stylesheet and one script per section). The site address https://majorstudio1-smv.github.io/Project2/ opens it too. How its files fit together: [`docs/edition/CODE.md`](docs/edition/CODE.md). |
+| `docs/edition/` | **The final page** (GitHub Pages). `index.html` = edition_v45b (same page as v44, code joined into one stylesheet and one script per section). The site address https://majorstudio1-smv.github.io/Project2/ opens it too. How its files fit together: [`docs/edition/CODE.md`](docs/edition/CODE.md). |
 | [`PLAN.md`](PLAN.md) | The plan, from the first idea to the final spec. |
 | [`docs/process_log.md`](docs/process_log.md) | Dated log of the whole process (Oct 31 – Dec 13). |
 | [`process/`](process/) | The markdown files used with the assistants (rules, tasks, progress, decisions, notes, chat hand-offs). |
@@ -125,7 +125,7 @@ The plan as a whole: [PLAN.md](PLAN.md). Between chat sessions the chat wrote a 
 The look changed completely on the way: it started as a sea-blue **receipts explorer** with a hand-traced map ("Revolution Prices") and became a **newspaper of the period** after the critique. Screenshots and reasons: `PLAN.md` → *Visual style: how it changed and why*.
 
 
-About 50 versions of the page (edition_v1 → edition_v45). Only selected ones are described here (see `PLAN.md` and `docs/process_log.md`); not every version is in the repository. Big turns: receipts explorer (Nov) → professors' critique (Dec 1–2): keep a dense newspaper, make it bigger, bread as the motivating story → one front page with zoom (v6–v9) → separate pages tried and rejected (v10–v11) → layout from my drawing (v23) → pension with three soldiers (v35–v37) → guided tour (v39–v40, shown in class Dec 8) → dollars-only money, bread in cents, sticky bar (v41) → tour and projector fixes, bread layout, chart index tried and reverted to dollars (v43–v43i, presented Dec 10; v43k fixes the period list and region legend when the map loads slowly; v44, after the final review, removes the horizontal scroll bar; v45 joins the layered files into one stylesheet and one script per section, with no change to the page).
+About 50 versions of the page (edition_v1 → edition_v45b). Only selected ones are described here (see `PLAN.md` and `docs/process_log.md`); not every version is in the repository. Big turns: receipts explorer (Nov) → professors' critique (Dec 1–2): keep a dense newspaper, make it bigger, bread as the motivating story → one front page with zoom (v6–v9) → separate pages tried and rejected (v10–v11) → layout from my drawing (v23) → pension with three soldiers (v35–v37) → guided tour (v39–v40, shown in class Dec 8) → dollars-only money, bread in cents, sticky bar (v41) → tour and projector fixes, bread layout, chart index tried and reverted to dollars (v43–v43i, presented Dec 10; v43k fixes the period list and region legend when the map loads slowly; v44, after the final review, removes the horizontal scroll bar; v45 joins the layered files into one stylesheet and one script per section, with no change to the page; v45b fixes the sticky edition bar).
 
 ## Known limits
 

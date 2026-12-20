@@ -1896,5 +1896,9 @@ nav.secnav > a:first-child, nav.secnav > a:last-child { flex: 0 0 230px; }
 /* ======================================================================
    from fix_v44.css
    ====================================================================== */
-/* fix_v44.css (2026-12-19, Claude chat) · no horizontal scroll bar on any screen (with fit_v44.js). */
-html, body { max-width: 100%; overflow-x: hidden; }
+/* fix_v44.css (2026-12-19, Claude chat) · no horizontal scroll bar on any screen (with fit_v44.js).
+   edition_v45b (2026-12-20): "clip" instead of "hidden". overflow-x: hidden on <body> turned it into a scroll box,
+   so the sticky edition bar stopped sticking. "clip" cuts the overflow without that side effect;
+   the first "hidden" line on <html> is only for browsers that don't know "clip". */
+html { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
+body { max-width: 100%; overflow-x: clip; }

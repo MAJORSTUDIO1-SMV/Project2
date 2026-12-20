@@ -1,23 +1,36 @@
 # PLAN — The Daily Cost of Revolution
 
-How the plan grew, from a one-line idea to the final specification. Each stage was written in markdown files that the assistants read (`CLAUDE.md`, `AGENT.md`, `PROGRESS.md`, `DECISIONS.md`, `tasks/*.md`); the dates and reasons are in `docs/process_log.md`. Models: Claude Opus (Claude app, chat) and Claude Code v2.1.334 with nvidia/nemotron-3-ultra-550b-a55b:free (terminal) — see `README.md`.
+How the plan grew, from a one-line idea to the final specification. Each stage was written in markdown files that the assistants read ([`CLAUDE.md`](CLAUDE.md), `AGENT.md`, `PROGRESS.md`, `DECISIONS.md`, `tasks/*.md`). All of them are in this repository: `CLAUDE.md` at the root and the rest in [`process/`](process/) (table below; full list in [`process/README.md`](process/README.md)); the dates and reasons are in [`docs/process_log.md`](docs/process_log.md). Models: Claude Opus (Claude app, chat) and Claude Code v2.1.334 with nvidia/nemotron-3-ultra-550b-a55b:free (terminal) — see [`README.md`](README.md).
+
+
+### Where the markdown files are
+
+| Part | Rules | Steps and log | Decisions | Tasks |
+|---|---|---|---|---|
+| Data extraction | [`CLAUDE.md`](CLAUDE.md) | — | — | — |
+| Visualization | [`price-viz.md`](process/claude_agents/price-viz.md), [`STYLE.md`](process/viz/STYLE.md) | [`PROGRESS.md`](process/viz/PROGRESS.md) | [`DECISIONS.md`](process/viz/DECISIONS.md) | [`viz/tasks/`](process/viz/tasks/) |
+| Assize of bread | [`AGENT.md`](process/bread/AGENT.md) | [`PROGRESS.md`](process/bread/PROGRESS.md) | [`DECISIONS.md`](process/bread/DECISIONS.md) | [`bread/tasks/`](process/bread/tasks/) |
+| Pensions | [`AGENT.md`](process/pensions/AGENT.md) | [`PROGRESS.md`](process/pensions/PROGRESS.md) | [`DECISIONS.md`](process/pensions/DECISIONS.md) | [`pensions/tasks/`](process/pensions/tasks/) |
+| Between chat sessions | — | [`chat_handoffs/`](process/chat_handoffs/) | — | — |
+
+In my project folder these files sat in `bread/`, `pensions/`, `viz/`; in the repository they are under `process/`, so a path like `bread/AGENT.md` below means [`process/bread/AGENT.md`](process/bread/AGENT.md).
 
 ---
 
 ## Stage 0 — The question (Oct 31)
 > How did the cost of everyday goods change between the Revolution and the early Republic? Use the price lists printed in the newspapers.
 
-## Stage 1 — Build the data first (Oct 31 – Nov 4) · `CLAUDE.md`
+## Stage 1 — Build the data first (Oct 31 – Nov 4) · [`CLAUDE.md`](CLAUDE.md)
 > Download the Revolution Crossroads price-currents pages. Split filenames into newspaper, date and edition. Classify pages. Extract prices into two tables: **goods_prices** and **financial_quotes**. Keep the text exactly as printed; never invent a number, unit or currency; flag instead of guessing.
 
 What changed on the way: dollars vs. pounds/shillings detection fixed three times (v2→v4); a printed-price rule was added; tables are too varied for one parser → answer keys checked against the page images (`tests/gold_v2.json`) and a review queue.
 
-## Stage 2 — A receipts explorer (Nov 7) · `viz/DECISIONS.md` v4
+## Stage 2 — A receipts explorer (Nov 7) · [`viz/DECISIONS.md`](process/viz/DECISIONS.md) v4
 > One receipt per **region + city + month**; median price per product; zoom Periods → Years → Months; four regional baskets (New England, Mid-Atlantic, South, Britain); everything in US dollars, converted prices marked ≈; missing products blurred, never invented; click a product → its price over time; a hand-traced map as region selector.
 
 Decided with reasons: median, not mean (misread numbers: Philadelphia iron Nov 1800, mean $10.10 vs median $0.13); reprinted lists counted once; one unit per product and region.
 
-## Stage 3 — Stations (Nov 18 – Nov 30) · `bread/AGENT.md`, `pensions/AGENT.md`, `PROGRESS.md`
+## Stage 3 — Stations (Nov 18 – Nov 30) · [`bread/AGENT.md`](process/bread/AGENT.md), [`pensions/AGENT.md`](process/pensions/AGENT.md), [`PROGRESS.md`](process/bread/PROGRESS.md)
 > Add three stations next to the receipts: **the assize of bread**, **build your own market**, **the pension files**. Work in phases: (1) does the data exist? read only; (2) build the data; (3) draw. Do ONLY the next unchecked step, show evidence, then tick the box.
 
 - Bread: search the whole newspaper corpus (DuckDB on 77,793 pages) → 336 notices, 8 cities, sample checked against the images.

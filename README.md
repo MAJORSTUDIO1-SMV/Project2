@@ -78,26 +78,46 @@ Rules I kept throughout: text exactly as printed; nothing invented (no number, u
 | Vision-language OCR (VLM_OCR_1 / VLM_OCR_2, Chandra OCR) | — (already in the datasets) | The newspaper and pension texts I worked with were produced by the Smithsonian's OCR models, not by me. |
 | Gemini | chat | Named as the source of two currency rates (North Carolina, Georgia) in the database; marked unverified and **not used** on the page. |
 
-How I worked with the assistants (markdown first, not one-shot prompts):
-- **Rules files** the assistant reads before anything: `CLAUDE.md` (root), `process/bread/AGENT.md`, `process/pensions/AGENT.md`, `process/claude_agents/price-viz.md`, `process/viz/STYLE.md`.
-- **Plans and tasks:** `PLAN.md` (how the plan grew), `process/*/tasks/*.md` (one task file per build, numbered steps).
-- **Progress and decisions:** `process/*/PROGRESS.md` ("do ONLY the next unchecked step, show evidence, tick the box, add a log line") and `process/*/DECISIONS.md` (each choice with its reason and date).
-- **Notes:** `process/*/notes/` (search reports, verification against the page images).
-- **Chat hand-offs:** `process/chat_handoffs/` (the documents the chat wrote at the end of each session so the next one could continue).
-- Every step had to be tested (headless Chrome + console) and checked by me before the next one; I approved each Claude Code action manually.
+### How I worked with the assistants
+
+I did not use one-shot prompts. The instructions lived in markdown files, and every Claude Code session started with the same message, for example for the bread:
+
+> Read bread/AGENT.md, bread/DECISIONS.md and bread/PROGRESS.md. Follow AGENT.md. Do ONLY the next unchecked step in PROGRESS.md, show me the evidence, then update PROGRESS.md (tick the box and add a line to the Log).
+
+Each part of the project has the same set of files:
+
+| File | What it is for |
+|---|---|
+| **AGENT.md** (rules) | What the assistant may and may not do: never invent a number, never touch the raw data, show evidence before saying "done". |
+| **PROGRESS.md** (steps) | Numbered steps with a box to tick, and a dated log line for each finished step. |
+| **DECISIONS.md** | Every choice, with its date and its reason. |
+| **tasks/** | One file per build, with its steps. |
+| **notes/** | Reports: searches, checks against the newspaper images. |
+
+Where they are:
+
+| Part | Rules | Steps | Decisions | Tasks |
+|---|---|---|---|---|
+| Data extraction | [CLAUDE.md](CLAUDE.md) | — | — | — |
+| The page | [price-viz.md](process/claude_agents/price-viz.md), [STYLE.md](process/viz/STYLE.md) | [PROGRESS](process/viz/PROGRESS.md) | [DECISIONS](process/viz/DECISIONS.md) | [tasks](process/viz/tasks/) |
+| Bread | [AGENT.md](process/bread/AGENT.md) | [PROGRESS](process/bread/PROGRESS.md) | [DECISIONS](process/bread/DECISIONS.md) | [tasks](process/bread/tasks/) |
+| Pensions | [AGENT.md](process/pensions/AGENT.md) | [PROGRESS](process/pensions/PROGRESS.md) | [DECISIONS](process/pensions/DECISIONS.md) | [tasks](process/pensions/tasks/) |
+
+The plan as a whole: [PLAN.md](PLAN.md). Between chat sessions the chat wrote a hand-off file so the next session could continue: [process/chat_handoffs/](process/chat_handoffs/). Every step was tested (headless Chrome + console) and checked by me before the next one, and I approved each Claude Code action by hand.
 
 ## Where things are
 
 | Path | What |
 |---|---|
 | `screenshots/` | The 5 screenshots shown above. |
-| `docs/edition/` | **The final page** (GitHub Pages). `index.html` = edition_v43k. |
-| `PLAN.md` | The plan, from the first idea to the final spec. |
-| `docs/process_log.md` | Dated log of the whole process (Oct 31 – Dec 13). |
-| `process/` | The markdown files used with the assistants (rules, tasks, progress, decisions, notes, chat hand-offs). |
-| `CLAUDE.md` | Rules for Claude Code (data extraction). |
-| `scripts/`, `schema/`, `tests/`, `results/`, `db/` | Extraction scripts, table schemas, answer keys, first parser results, database. |
-| `docs/index.html`, `docs/sketches/` | Older published drafts and sketches (kept for the process). |
+| `docs/edition/` | **The final page** (GitHub Pages). `index.html` = edition_v44. The site address https://majorstudio1-smv.github.io/Project2/ opens it too. How its files fit together: [`docs/edition/CODE.md`](docs/edition/CODE.md). |
+| [`PLAN.md`](PLAN.md) | The plan, from the first idea to the final spec. |
+| [`docs/process_log.md`](docs/process_log.md) | Dated log of the whole process (Oct 31 – Dec 13). |
+| [`process/`](process/) | The markdown files used with the assistants (rules, tasks, progress, decisions, notes, chat hand-offs). |
+| [`CLAUDE.md`](CLAUDE.md) | Rules for Claude Code (data extraction). |
+| `scripts/`, `schema/`, `tests/`, `results/`, `db/`, `reference/`, `table_blocks_md.json` | Extraction scripts, table schemas, answer keys, first parser results, database. |
+| `docs/prototype_story_v1.html`, `docs/bread_v1.html`, `docs/prototypes/explorer_v2/`, `docs/sketches/` | Older drafts, kept for the process: the first story page (Nov 24), the first bread page, the receipts explorer and sketches. `docs/README.md` is my progress note from Nov 24. |
+| `notebooks/` | My Jupyter notebooks (currencies, price-current regex, pensions). |
 | `Sketches/` | My drawings. |
 
 ## Iteration, in short
@@ -105,7 +125,7 @@ How I worked with the assistants (markdown first, not one-shot prompts):
 The look changed completely on the way: it started as a sea-blue **receipts explorer** with a hand-traced map ("Revolution Prices") and became a **newspaper of the period** after the critique. Screenshots and reasons: `PLAN.md` → *Visual style: how it changed and why*.
 
 
-About 50 versions of the page (edition_v1 → edition_v43k). Only selected ones are described here (see `PLAN.md` and `docs/process_log.md`); not every version is in the repository. Big turns: receipts explorer (Nov) → professors' critique (Dec 1–2): keep a dense newspaper, make it bigger, bread as the motivating story → one front page with zoom (v6–v9) → separate pages tried and rejected (v10–v11) → layout from my drawing (v23) → pension with three soldiers (v35–v37) → guided tour (v39–v40, shown in class Dec 8) → dollars-only money, bread in cents, sticky bar (v41) → tour and projector fixes, bread layout, chart index tried and reverted to dollars (v43–v43i, presented Dec 10; v43k fixes the period list and region legend when the map loads slowly).
+About 50 versions of the page (edition_v1 → edition_v44). Only selected ones are described here (see `PLAN.md` and `docs/process_log.md`); not every version is in the repository. Big turns: receipts explorer (Nov) → professors' critique (Dec 1–2): keep a dense newspaper, make it bigger, bread as the motivating story → one front page with zoom (v6–v9) → separate pages tried and rejected (v10–v11) → layout from my drawing (v23) → pension with three soldiers (v35–v37) → guided tour (v39–v40, shown in class Dec 8) → dollars-only money, bread in cents, sticky bar (v41) → tour and projector fixes, bread layout, chart index tried and reverted to dollars (v43–v43i, presented Dec 10; v43k fixes the period list and region legend when the map loads slowly; v44, after the final review, removes the horizontal scroll bar).
 
 ## Known limits
 
@@ -114,3 +134,4 @@ About 50 versions of the page (edition_v1 → edition_v43k). Only selected ones 
 - 1800–1810 in the Mid-Atlantic rests on very few prices.
 - Pale loaves are estimated from the flour price where no bread notice survives.
 - Pension texts and many prices are OCR; only samples were checked against the images.
+- The code is layered: each version adds small fix files on top of the previous one instead of rewriting it, so later files override earlier ones (many `!important` rules). A map of the layers is in [`docs/edition/CODE.md`](docs/edition/CODE.md); a merged version (one stylesheet, one script per section) is the next step.

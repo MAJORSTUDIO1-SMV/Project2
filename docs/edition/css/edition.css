@@ -1,0 +1,1900 @@
+/* edition.css · The Daily Cost of Revolution, edition_v45 (2026-12-20).
+   All 30 stylesheets of edition_v44 joined into one file, IN THE SAME ORDER (later rules still win).
+   Each part starts with a banner naming the file it came from; the original files are kept in viz/assets/. */
+
+/* ======================================================================
+   from edition_v16.css
+   ====================================================================== */
+/* edition_v16.css (2026-12-05) = edition_v9.css with every rem size mapped to the 7 sizes of the system; html 125%. edition_v9 unchanged. */
+html { font-size: 125%; }
+/* edition_v9.css (from edition_v8.css) (2026-12-03) = edition_v6.css unchanged + v7 additions at the end */
+/* edition_v6.css (from edition_v5.css) (from edition_v4.css) (2026-12-01): edition_v3.css + v4 overrides at the end (sticky chooser, larger type, compare goods). */
+/* edition_v2.css (copy of edition_v1.css + section VI "The pension", 2026-12-01) — old style only: cream #f4edda, ink #241c14, IM Fell Double Pica / IM Fell English / IM Fell English SC + EB Garamond, double rules, drop caps, dark red #8e1d13 accent */
+
+:root {
+  --paper: #f4edda;
+  --ink: #241c14;
+  --ink-2: #6b5d4b;
+  --rule: #241c14;
+  --card: #f8f3e4;
+  --red: #8e1d13;
+  --display: 'IM Fell Double Pica', 'IM Fell English', Georgia, serif;
+  --text: 'EB Garamond', Georgia, serif;
+  --label: 'IM Fell English SC', Georgia, serif;
+  --mono: 'EB Garamond', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--text); }
+a { color: inherit; }
+.red { color: var(--red); }
+.small { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); }
+
+.paper { max-width: 1400px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 44px) 60px; }
+
+/* masthead */
+.mast__top { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-chart); border-bottom: 1px solid var(--rule); padding-bottom: 5px; }
+.mast__motto { color: var(--ink-2); font-style: italic; text-align: center; }
+.mast__title { font-family: var(--display); font-weight: 400; text-align: center; line-height: 0.95; margin: 12px 0 10px;
+  font-size: var(--fs-mast); letter-spacing: 0.01em; }
+.mast__date { text-align: center; font-size: var(--fs-body); border-top: 1px solid var(--rule); border-bottom: 3px double var(--rule); padding: 6px 0; font-style: italic; }
+.dl { color: var(--red); border-bottom: 1.5px solid var(--red); cursor: pointer; font-style: normal; }
+.opts { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; min-height: 26px; padding-top: 6px; font-size: var(--fs-body); }
+.opts span { cursor: pointer; }
+.opts span:hover, .opts span.on { color: var(--red); }
+
+/* three columns */
+.front { display: grid; grid-template-columns: 300px minmax(0, 1fr) 330px; margin-top: 10px; }
+.col { padding: 0 24px; }
+.col + .col { border-left: 1px solid var(--rule); }
+.col--left { padding-left: 0; }
+.col--right { padding-right: 0; }
+.sticky { position: sticky; top: 12px; }
+
+.head { font-family: var(--label); font-weight: 400; font-size: var(--fs-body); letter-spacing: 0.08em; text-align: center; margin: 0 0 10px;
+  padding: 4px 0; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); }
+.kicker { font-family: var(--display); font-weight: 400; font-size: var(--fs-sec); margin: 4px 0 8px; text-align: center; }
+.kicker--big { font-size: var(--fs-h2); line-height: 1; }
+.body { font-size: var(--fs-body); line-height: 1.5; text-align: justify; hyphens: auto; margin: 0 0 12px; }
+.col--right .body::first-letter, .col--left .body::first-letter {
+  font-family: var(--display); font-size: var(--fs-h1); float: left; line-height: 0.8; margin: 4px 6px 0 0; }
+
+/* map */
+.map { width: 100%; height: auto; display: block; color: var(--ink); }
+.map__cap { font-size: var(--fs-chart); font-style: italic; text-align: center; margin: 2px 0 18px; color: var(--ink-2); }
+
+/* lead */
+.lead { font-family: var(--display); font-weight: 400; font-size: var(--fs-h1); line-height: 0.98; text-align: center; margin: 4px 0 8px; }
+.deck { font-style: italic; font-size: var(--fs-body); text-align: center; color: var(--ink-2); margin: 0 0 18px; }
+.orn { text-align: center; font-size: var(--fs-h2); margin: -6px 0 6px; }
+.hint { text-align: center; font-size: var(--fs-note); font-style: italic; margin: -4px 0 12px; color: var(--ink-2); }
+
+/* market */
+.market { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: start; }
+.receipt { background: var(--card); border: 1px solid var(--rule); padding: 16px 18px; }
+.r-title { font-family: var(--display); font-size: var(--fs-h2); text-align: center; margin: 0; }
+.r-sub { text-align: center; font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 0 0 6px; }
+.sec { font-family: var(--label); font-size: var(--fs-note); letter-spacing: 0.06em; border-bottom: 1px solid var(--rule); margin: 12px 0 3px; }
+.ln { display: flex; align-items: baseline; gap: 6px; font-size: var(--fs-body); margin: 2px 0; font-family: var(--mono); }
+.ln .n { cursor: pointer; }
+.ln .u { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); }
+.ln .d { flex: 1; border-bottom: 1px dotted var(--ink-2); transform: translateY(-4px); }
+.ln .p { cursor: pointer; }
+.ln .p:hover { color: var(--red); }
+.ln .c { font-size: var(--fs-chart); min-width: 42px; text-align: right; }
+.ln.off .n, .ln.off .p { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; color: #a39d93; }
+.r-foot { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); border-top: 1px solid var(--rule); margin-top: 10px; padding-top: 5px; }
+.big { font-family: var(--display); font-size: var(--fs-h1); line-height: 1; color: var(--red); }
+.big.down { color: var(--ink); }
+.basket p { font-size: var(--fs-note); margin: 4px 0 8px; }
+.hist { border-top: 3px double var(--rule); margin-top: 14px; padding-top: 8px; }
+.hist svg { width: 100%; height: auto; color: var(--ink); }
+.hist .t { font-family: var(--label); font-size: var(--fs-body); }
+
+/* bread (loaf styles removed — using bread_balance) */
+.loaf { margin: 10px 0 6px; border-top: 1px solid var(--rule); padding-top: 8px; }
+.loaf svg { width: 100%; height: auto; color: var(--ink); display: block; }
+.loaf figcaption { display: grid; text-align: center; }
+.loaf .when { font-family: var(--label); font-size: var(--fs-note); letter-spacing: 0.06em; color: var(--ink-2); }
+.loaf .what { font-family: var(--display); font-size: var(--fs-h2); }
+.loaf .per { font-family: var(--display); font-size: var(--fs-h2); }
+.src { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 6px; }
+
+/* year by year */
+.evo { margin-top: 34px; }
+.evo svg { width: 100%; height: auto; color: var(--ink); }
+.evo-legend { margin-top: 8px; text-align: center; }
+.chart-svg { display: block; }
+.chart-band { fill: var(--card); }
+.chart-band.is-current { fill: var(--card); opacity: 0.8; }
+.chart-band-label { font-family: var(--label); font-size: 11px; fill: var(--ink); }
+.chart-band-label.is-current { fill: var(--red); font-weight: 500; }
+.chart-band-sub { font-family: var(--text); font-size: 9px; fill: var(--ink-2); font-style: italic; }
+.chart-axis path, .chart-axis line { stroke: var(--ink); stroke-width: 0.8; }
+.chart-axis text { font-family: var(--mono); font-size: 10px; fill: var(--ink); }
+.chart-dot { cursor: pointer; }
+.chart-median { stroke-width: 2; stroke-linecap: round; }
+.chart-median.is-current { stroke-width: 2.5; }
+.chart-median-label { font-family: var(--mono); font-size: 10px; }
+.chart-noprice { font-family: var(--text); font-size: 10px; fill: var(--ink-2); font-style: italic; }
+.chart-n { font-family: var(--label); font-size: 9px; fill: var(--ink-2); }
+.chart-tip { position: fixed; background: var(--paper); border: 1px solid var(--ink); padding: 6px 10px; font-size: var(--fs-chart); font-family: var(--text); pointer-events: none; z-index: 100; box-shadow: 2px 2px 6px rgba(0,0,0,0.15); }
+.reader { margin-top: 30px; max-width: 900px; margin-left: auto; margin-right: auto; }
+
+@media (max-width: 1100px) {
+  .front { grid-template-columns: minmax(0, 1fr); }
+  .col { padding: 0; }
+  .col + .col { border-left: 0; border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 16px; }
+  .sticky { position: static; max-width: 420px; margin: 0 auto; }
+  .market { grid-template-columns: minmax(0, 1fr); }
+}
+/* ---------- VI · The pension (pensions_section_v2) ---------- */
+.pen { margin-top: 34px; }
+.pen[hidden], .pen [hidden] { display: none; }
+.pen__title { font-family: var(--display); font-weight: 400; font-size: var(--fs-h1); line-height: 1; text-align: center; margin: 6px 0 8px; }
+.pen .deck { max-width: 760px; margin-left: auto; margin-right: auto; }
+.pen__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; max-width: 1000px; margin: 0 auto; }
+.pen__bill .r-sub { font-size: var(--fs-chart); letter-spacing: 0.04em; }
+.pen-ln { margin-top: 8px; }
+.pen-src { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 0 0 2px 10px; }
+.pen-ln--grey, .pen-ln--grey .n, .pen-ln--grey .p { color: #a0978a; }
+.pen-ln--grey .d { border-bottom-color: #c6bdae; }
+.pen-ln--grey .pen-grey-lab { font-style: italic; font-size: var(--fs-chart); }
+.pen-total { border-top: 3px double var(--rule); margin-top: 12px; padding-top: 7px; font-size: var(--fs-body); line-height: 1.4; }
+.pen-total__v, .pen-total__s { font-family: var(--display); font-size: var(--fs-sec); }
+.pen__fig { font-family: var(--display); font-size: var(--fs-sec); line-height: 1.25; margin: 0 0 14px; }
+.pen__big { display: block; font-size: var(--fs-h1); line-height: 1; color: var(--red); margin: 4px 0; }
+.pen__partial { font-size: var(--fs-body); line-height: 1.45; font-style: italic; border-left: 3px double var(--rule); padding-left: 12px; margin: 0 0 14px; }
+.pen__region { font-size: var(--fs-body); line-height: 1.45; margin: 0 0 14px; }
+.pen__notes { border-top: 1px solid var(--rule); padding-top: 8px; }
+.pen__notes .small { line-height: 1.4; margin: 0 0 8px; }
+.pen__lab { font-family: var(--label); font-style: normal; color: var(--ink); letter-spacing: 0.04em; }
+/* Method and sources: closed by default, opened by the reader (Sara, 2026-12-01) */
+.pen__more { margin: 2px 0 0; }
+.pen__more > summary { cursor: pointer; font-family: var(--label); font-size: 0.85em; letter-spacing: 0.04em;
+  color: var(--ink); list-style: none; padding: 4px 0 8px; }
+.pen__more > summary::-webkit-details-marker { display: none; }
+.pen__more > summary::before { content: '+ '; }
+.pen__more[open] > summary::before { content: '− '; }
+.pen__more > summary:focus-visible { outline: 1px dotted var(--ink); }
+@media (max-width: 1100px) { .pen__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* bread_balance_v2 draws its own "Assize of Bread / Weighed by law" head: the edition's column already has it */
+#bread > h3.head, #bread > h4.kicker--big { display: none; }
+
+/* v3 overrides (Sara 2026-12-01): the market number smaller, on one line, dark ink (no red for up/down) */
+.big { font-size: var(--fs-h1); color: var(--ink); white-space: nowrap; margin: 4px 0 6px; }
+.big.down { color: var(--ink); }
+.hist { margin-top: 18px; }
+
+/* ---- v4 overrides (Sara 2026-12-01 12:56) ---- */
+                                   /* larger type overall */
+.paper { max-width: 1560px; }
+.front { grid-template-columns: 320px minmax(0, 1fr) 380px; }
+.mast__bar { position: sticky; top: 0; z-index: 60; background: var(--paper); padding: 4px 0 6px;
+  box-shadow: 0 6px 8px -8px rgba(36, 28, 20, 0.45); }
+.mast__date { font-size: var(--fs-h2); padding: 10px 0; }
+.mast__date .dl { padding: 0 2px; }
+.mast__date .dl::after { content: ' ▾'; font-size: 0.6em; vertical-align: middle; }
+.opts { font-size: var(--fs-sec); gap: 26px; padding-top: 10px; min-height: 0; }
+.opts span { padding: 2px 4px; }
+.mast__hint { text-align: center; font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 6px 0 0; }
+.sticky { top: 140px; }
+.picks { border-top: 3px double var(--rule); margin-top: 14px; padding-top: 8px; }
+.picks__t { font-family: var(--label); font-weight: 400; font-size: var(--fs-body); letter-spacing: 0.06em; text-align: center; margin: 0 0 4px; }
+.picks__how { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 0 0 8px; }
+.picks__list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: var(--fs-note); }
+.pick { display: flex; align-items: center; gap: 4px; cursor: pointer; line-height: 1.2; }
+.pick--off { opacity: 0.35; cursor: default; }
+.pick--full { cursor: not-allowed; }
+.mast { display: contents; }   /* so the chooser bar can stay fixed while the whole page scrolls */
+.pick input { accent-color: var(--ink); margin: 0; }
+.hist { border-top: 0; }
+.hist__one + .hist__one { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 6px; }
+.evo-how { text-align: center; font-size: var(--fs-note); font-style: italic; color: var(--ink-2); margin: 0 0 10px; }
+#evo2 { margin-top: 18px; }
+
+/* ---- v5: drop-down goods chooser; Year by Year with the chooser at the left ---- */
+.dd { position: relative; }
+.dd__btn { width: 100%; text-align: left; font: inherit; font-size: var(--fs-note); background: var(--card); color: var(--ink);
+  border: 1px solid var(--ink); padding: 6px 10px; cursor: pointer; }
+.dd__btn b { font-weight: 500; }
+.dd__arr { float: right; }
+.dd__panel { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 2px); max-height: 340px; overflow-y: auto;
+  background: var(--paper); border: 1px solid var(--ink); padding: 8px 10px; box-shadow: 3px 3px 8px rgba(36, 28, 20, 0.2); }
+.dd__panel .pick { padding: 2px 0; font-size: var(--fs-note); }
+.dd__note { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 0 0 6px; }
+.evo__grid { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 26px; align-items: start; }
+.evo__side { position: sticky; top: 150px; }
+#evo2-box[hidden] { display: none; }
+
+/* ---- v6: trade goods folded ---- */
+.r-trade { margin-top: 12px; }
+.r-trade__sum { cursor: pointer; list-style: none; }
+.r-trade__sum::-webkit-details-marker { display: none; }
+.r-trade__sum::before { content: '▸ '; }
+.r-trade[open] .r-trade__sum::before { content: '▾ '; }
+.r-trade__n { font-family: var(--text); font-style: italic; font-size: var(--fs-chart); letter-spacing: 0; color: var(--ink-2); }
+
+
+/* edition_v7 additions — overrides on edition_v6.css: denser newspaper, column rules, money lead, faded notices, zoom */
+:root { --blue: #1f4a7a; }
+.blue { color: var(--blue); }
+.paper { max-width: 1440px; }
+
+/* folio line = index of the number */
+.folio { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 5px 0; margin-top: 6px; font-size: var(--fs-note); }
+.folio > span:first-child { font-family: var(--label); }
+.folio a { color: var(--blue); text-decoration: none; }
+.folio a:hover { text-decoration: underline; }
+
+/* clickable titles */
+.zt { color: var(--blue); cursor: pointer; }
+.zt:hover { text-decoration: underline; }
+.zt:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.zo { font-family: var(--text); font-size: 0.8em; letter-spacing: 0; text-decoration: underline; margin-left: 4px; white-space: nowrap; }
+.head { border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); padding: 3px 0; }
+.sec-t { font-family: var(--label); font-weight: 400; font-size: var(--fs-body); text-align: center; margin: 0 0 4px; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); padding: 3px 0; letter-spacing: .05em; }
+
+/* ROW 1: intro/period | money lead | bread, with column rules */
+.r1 { display: grid; grid-template-columns: 250px minmax(0, 1fr) 330px; margin-top: 14px; }
+.r1 .col { padding: 0 20px; }
+.r1 .col:first-child { padding-left: 0; }
+.r1 .col:last-child { padding-right: 0; }
+.r1 .col + .col { border-left: 1px solid var(--rule); }
+.col--left .body { font-size: var(--fs-note); line-height: 1.42; }
+.col--left .intro { font-size: var(--fs-body); line-height: 1.42; text-align: justify; hyphens: auto; margin: 4px 0 6px; }
+.col--left .intro::first-letter { float: left; font-family: var(--display); font-size: 3em; line-height: .8; margin: 4px 5px 0 0; }
+.col--left .map { margin-top: 8px; }
+
+/* MONEY lead */
+.mn-title { font-size: var(--fs-h1); margin: 4px 0 2px; }
+.mn-deck { font-size: var(--fs-body); line-height: 1.42; text-align: justify; hyphens: auto; margin: 0 0 8px; }
+.mn-types { display: none; }
+.mn-ctl { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px 210px; gap: 8px; align-items: center; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 6px 0; }
+.mn-arr { font: inherit; font-size: 40px; line-height: 1; background: none; border: 0; color: var(--blue); cursor: pointer; height: 44px; }
+.mn-sl label { font-family: var(--label); font-size: var(--fs-chart); }
+.mn-sl input { width: 100%; accent-color: var(--blue); }
+.mn-j { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.mn-j button, .mn-anat { all: unset; cursor: pointer; color: var(--blue); text-decoration: underline; font-size: var(--fs-note); }
+.mn-fig { text-align: center; border-left: 1px solid var(--rule); }
+.mn-fig p { margin: 0; }
+.mn-m { font-family: var(--label); color: var(--red); }
+.mn-n { font-family: var(--display); font-size: var(--fs-h1); line-height: 1; }
+.mn-u { font-size: var(--fs-note); }
+.mn-rg { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); min-height: 1em; }
+.mn-one { text-align: center; font-size: var(--fs-body); margin: 6px 0; }
+.mn-bills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.mn-bills figure { margin: 0; text-align: center; }
+.mn-frame { position: relative; width: 100%; aspect-ratio: 250 / 118; border: 1.3px dashed #a8987f; }
+.mn-b { position: absolute; inset: 0; transform-origin: 50% 100%; transition: transform .4s; }
+.mn-b svg, .anat__bill { width: 100%; height: auto; display: block; }
+.mn-bills figcaption { display: grid; font-size: var(--fs-note); line-height: 1.25; margin-top: 4px; }
+.mn-bills figcaption b { font-family: var(--display); font-weight: 400; font-size: var(--fs-body); }
+.mn-s { color: var(--red); }
+.mn-t { color: var(--blue); }
+.mn-cap, .mn-src { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); text-align: center; margin: 4px 0; }
+.mn-curve { width: 100%; height: auto; display: block; font-family: var(--text); fill: var(--ink); margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .mn-b { transition: none; } }
+
+/* ROW 2: market + notices */
+.r2 { display: grid; grid-template-columns: minmax(0, 1fr) 260px; margin-top: 22px; border-top: 3px double var(--rule); padding-top: 4px; }
+.r2 .col--mid { padding: 0 20px 0 0; }
+.r2 .col--ads { border-left: 1px solid var(--rule); padding-left: 18px; }
+.r2 .lead { font-size: var(--fs-h1); margin: 6px 0 2px; }
+.rec-wrap { position: relative; max-height: 640px; overflow: hidden; }
+.rec-wrap::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(244, 237, 218, 0), var(--paper) 75%); pointer-events: none; }
+.rec-more { position: absolute; z-index: 2; left: 50%; bottom: 10px; transform: translateX(-50%); font: inherit; font-size: var(--fs-body); color: var(--blue); text-decoration: underline; background: var(--paper); border: 1px solid var(--blue); padding: 6px 14px; cursor: pointer; }
+.basket .big { font-size: var(--fs-h1); }
+
+/* faded period notices (not data) */
+.ad { opacity: .55; filter: blur(.35px); border-top: 1px solid var(--rule); margin-top: 10px; padding-top: 5px; }
+.ad h5 { font-family: var(--label); font-weight: 400; font-size: var(--fs-note); text-align: center; margin: 0; }
+.ad p { font-size: var(--fs-chart); line-height: 1.3; text-align: justify; margin: 2px 0 0; }
+.ad .ad__src { font-size: var(--fs-chart); font-style: italic; text-align: right; }
+.col--ads .ad:first-child { border-top: 0; margin-top: 0; }
+
+.evo { margin-top: 22px; border-top: 3px double var(--rule); padding-top: 4px; }
+.pen { margin-top: 22px; border-top: 3px double var(--rule); padding-top: 4px; }
+
+/* ZOOM */
+body.z-open { overflow: hidden; }
+body.z-open .paper { filter: blur(3px); }
+.z-back { position: fixed; inset: 0; background: rgba(36, 28, 20, .55); z-index: 50; }
+.z-box { position: fixed; z-index: 51; left: 50%; top: 3vh; transform: translateX(-50%); width: min(1180px, 95vw); max-height: 94vh; overflow: auto;
+  background: var(--paper); border: 3px double var(--ink); box-shadow: 0 12px 40px rgba(0, 0, 0, .45); padding: 26px 44px 36px; }
+.z-x { position: sticky; top: 0; float: right; margin: -12px -26px 0 0; font: inherit; font-size: 34px; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--blue); width: 44px; height: 44px; z-index: 3; }
+.z-in .zt { color: inherit; cursor: default; }
+.z-in .zt:hover { text-decoration: none; }
+.z-in .zo, .z-in .rec-more { display: none; }
+.z-in .col { border: 0 !important; padding: 0 !important; }
+.z-in .ad { display: none; }
+.z-in[data-k="bread"] > * { max-width: 760px; margin: 0 auto; }
+.z-in .rec-wrap { max-height: none; }
+.z-in .rec-wrap::after { display: none; }
+/* the receipt opened = a full sheet */
+.z-in[data-k="market"] .market { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 28px; }
+.z-in[data-k="market"] .receipt { font-size: var(--fs-body); padding: 22px 26px; box-shadow: 0 2px 0 #e4d3b0; }
+.z-in[data-k="market"] .r-title { font-size: var(--fs-h1); }
+/* the money opened: types of money appear, bigger figures */
+.z-in[data-k="money"] .mn-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); margin: 6px 0 10px; }
+.mn-types > div { padding: 6px 12px; text-align: center; }
+.mn-types > div + div { border-left: 1px solid var(--rule); }
+.mn-types p { margin: 0; font-size: var(--fs-note); }
+.mn-k { font-family: var(--label); }
+.mn-tt { font-family: var(--display); font-size: var(--fs-sec) !important; }
+.z-in[data-k="money"] .mn-title { font-size: var(--fs-h1); text-align: center; }
+.z-in[data-k="money"] .mn-deck { font-size: var(--fs-sec); }
+.z-in[data-k="money"] .mn-n { font-size: var(--fs-h1); }
+.z-in[data-k="money"] .mn-ctl { grid-template-columns: 44px minmax(0, 1fr) 44px 300px; }
+
+/* anatomy overlay (above the zoom) */
+.anat { position: fixed; inset: 0; z-index: 60; }
+.anat__back { position: absolute; inset: 0; background: rgba(36, 28, 20, .6); }
+.anat__box { position: absolute; left: 50%; top: 5vh; transform: translateX(-50%); width: min(1040px, 94vw); max-height: 90vh; overflow: auto; background: var(--paper); border: 3px double var(--ink); padding: 24px 40px 28px; }
+.z-kick { font-family: var(--label); font-size: var(--fs-body); letter-spacing: 3px; text-align: center; margin: 0; }
+.anat__h { font-family: var(--display); font-weight: 400; font-size: var(--fs-h1); text-align: center; margin: 0 0 8px; }
+.anat__fig { position: relative; padding: 80px 220px 96px; }
+.anat__fig .lab { position: absolute; width: 190px; font-family: var(--label); font-size: var(--fs-body); line-height: 1.2; color: var(--blue); }
+.anat__fig .lab span { display: block; font-family: var(--text); font-size: var(--fs-note); color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .r1, .r2 { grid-template-columns: minmax(0, 1fr); }
+  .r1 .col, .r2 .col--mid, .r2 .col--ads { padding: 0 !important; border-left: 0 !important; }
+  .r1 .col + .col { border-top: 1px solid var(--rule); margin-top: 16px; }
+  .mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+  .mn-fig { grid-column: 1 / -1; border-left: 0; }
+  .mn-bills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mn-deck { columns: 1; }
+  .anat__fig { padding: 10px; } .anat__fig .lab { position: static; width: auto; margin: 6px 0; }
+}
+
+.map:empty { display: none; }
+.ads2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; margin-top: 10px; }
+.ads2 .ad + .ad { border-left: 1px solid var(--rule); padding-left: 18px; }
+.z-in .ads2 { display: none; }
+
+/* Sara's bill images */
+.mn-b img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mn-bills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 720px; margin: 0 auto; }
+.mn-frame { aspect-ratio: 481 / 175; }
+.mn-ti { display: block; width: 100%; height: 96px; object-fit: contain; margin: 2px 0 6px; }
+.mn-coin { height: 96px; }
+.anat__img { display: block; width: 100%; height: auto; }
+
+/* ---- 2026-12-03 13:30: everything bigger; bread in the centre under the money; side column of shipping & books ---- */
+
+.paper { max-width: 1760px; }
+.r1 { grid-template-columns: 270px minmax(0, 1fr) 270px;
+  grid-template-areas: "left money side" "left bread side"; }
+.r1 .col--left { grid-area: left; padding: 0 22px 0 0; }
+.r1 .col--lead { grid-area: money; padding: 0 28px; border-left: 1px solid var(--rule); }
+.r1 .col--right { grid-area: bread; padding: 0 28px; border-left: 1px solid var(--rule); margin-top: 26px; }
+.r1 .col--side { grid-area: side; padding: 0 0 0 22px; border-left: 1px solid var(--rule); }
+.r1 .col--right .head { text-align: center; }
+.r1 .col--right .kicker--big { text-align: center; font-size: var(--fs-h1); }
+.r1 #bread { max-width: 820px; margin: 0 auto; }
+.col--side .sec-t + .ad { border-top: 0; margin-top: 2px; }
+.col--side .sec-t { margin-top: 14px; }
+.col--side .sec-t:first-child { margin-top: 0; }
+.mn-title { font-size: var(--fs-h1); text-align: center; }
+.mn-deck { text-align: center; font-size: var(--fs-body); max-width: 900px; margin: 0 auto 10px; }
+.mn-bills { max-width: 900px; }
+.mn-n { font-size: var(--fs-h1); }
+.ad h5 { font-size: var(--fs-body); }
+.ad p { font-size: var(--fs-chart); }
+.r2 { grid-template-columns: minmax(0, 1fr) 300px; }
+@media (max-width: 1100px) {
+  .r1 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "money" "bread" "left" "side"; }
+  .r1 .col--left, .r1 .col--lead, .r1 .col--right, .r1 .col--side { padding: 0; border-left: 0; }
+  .r1 .col--left, .r1 .col--side { border-top: 3px double var(--rule); margin-top: 20px; padding-top: 8px; }
+}
+.z-in .col--side { display: none; }
+
+/* column rules run the full height; the bread is clipped on the front page and opens whole */
+.r1 .col--lead, .r1 .col--right { border-left: 0; }
+.r1 .col--left { border-right: 1px solid var(--rule); }
+.bread-wrap { position: relative; max-height: 1180px; overflow: hidden; }
+.bread-wrap::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(rgba(244, 237, 218, 0), var(--paper) 75%); pointer-events: none; }
+.z-in .bread-wrap { max-height: none; }
+.z-in .bread-wrap::after { display: none; }
+@media (max-width: 1100px) { .r1 .col--left { border-right: 0; } }
+
+/* money: one line for the whole era 1770–1810; only the months with data are blue and movable */
+.mn-tl { position: relative; height: 60px; margin: 6px 10px 0; }
+.mn-tl__base { position: absolute; left: 0; right: 0; top: 16px; height: 3px; background: #cdbfa3; }
+.mn-tl__tk { position: absolute; top: 9px; height: 17px; border-left: 1px solid var(--ink-2); }
+.mn-tl__tk--s { top: 12px; height: 11px; }
+.mn-tl__tk b { position: absolute; top: 26px; left: -1.25em; font-weight: 400; font-size: var(--fs-chart); }
+.mn-tl__on { position: absolute; top: 7px; height: 21px; background: var(--blue); border-radius: 2px; }
+.mn-tl__on input { -webkit-appearance: none; appearance: none; position: absolute; left: -7px; top: -4px; width: calc(100% + 14px); height: 29px; margin: 0; background: transparent; cursor: pointer; }
+.mn-tl__on input::-webkit-slider-runnable-track { height: 29px; background: transparent; }
+.mn-tl__on input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 29px; background: var(--red); border: 2px solid var(--paper); border-radius: 3px; }
+.mn-tl__on input::-moz-range-track { background: transparent; }
+.mn-tl__on input::-moz-range-thumb { width: 10px; height: 25px; background: var(--red); border: 2px solid var(--paper); border-radius: 3px; }
+.mn-tl__on input:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.mn-tlab { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 2px 0 0; text-align: center; }
+.mn-tlab__on { display: inline-block; width: 26px; height: 9px; background: var(--blue); vertical-align: middle; margin-right: 4px; }
+.mn-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* News of the Times (events), two kinds */
+.news { margin-top: 24px; }
+.news .head { text-align: center; }
+.news__per { font-family: var(--text); letter-spacing: 0; }
+.news__key { text-align: center; font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 4px 0 6px; }
+.news__key .k { display: inline-block; width: 26px; vertical-align: middle; margin: 0 4px 0 12px; }
+.k--e { border-top: 3px solid var(--red); }
+.k--c { border-top: 2px dashed var(--ink-2); }
+.news__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.news__it { padding: 6px 16px 10px; border-left: 1px solid var(--rule); }
+.news__it:first-child { border-left: 0; padding-left: 0; }
+.news__it--economic { border-top: 3px solid var(--red); }
+.news__it--context { border-top: 2px dashed var(--ink-2); }
+.news__date { font-family: var(--label); font-size: var(--fs-chart); letter-spacing: .05em; margin: 4px 0 0; color: var(--ink-2); }
+.news__it--economic .news__date { color: var(--red); }
+.news__h { font-family: var(--display); font-weight: 400; font-size: var(--fs-sec); line-height: 1.1; margin: 2px 0 4px; text-transform: none; }
+.news__it--top .news__h { font-size: var(--fs-h2); }
+.news__t { font-size: var(--fs-note); line-height: 1.4; text-align: justify; hyphens: auto; margin: 0; }
+.news__go { margin: 4px 0 0; font-size: var(--fs-note); }
+.news__go a { color: var(--blue); }
+.news__it img { width: 100%; height: auto; display: block; margin-bottom: 4px; }
+
+/* ======== edition_v8 (2026-12-03 15:00): three columns to the end, edition bar, money of the edition ======== */
+.mast__ed { text-align: center; font-size: var(--fs-sec); font-style: italic; margin: 6px 0 0; border-top: 1px solid var(--rule); padding-top: 4px; }
+.page3 { display: grid; grid-template-columns: 270px minmax(0, 1fr) 270px; margin-top: 14px; align-items: start; }
+.page3 > .col--left { padding: 0 22px 0 0; border-right: 1px solid var(--rule); align-self: stretch; }
+.page3 > .center { padding: 0 28px; min-width: 0; }
+.page3 > .col--side { padding: 0 0 0 22px; border-left: 1px solid var(--rule); align-self: stretch; }
+.page3 .col { min-width: 0; }
+.center .col--right, .center .col--mid { padding: 0; border: 0; }
+.center .col--right { margin-top: 0; }
+.center .col--right .head, .center .col--mid .head { text-align: center; }
+.center .col--right .kicker--big { text-align: center; font-size: var(--fs-h1); }
+.center #bread { max-width: 820px; margin: 0 auto; }
+.center .col--mid { margin-top: 26px; }
+.center .evo, .center .pen { margin-top: 26px; }
+.center .reader { max-width: none; }
+.col--side .ad, .col--left .ad { break-inside: avoid; }
+
+/* the edition bar: sticks to the top while reading bread, market, receipt and Year by Year */
+.ed-zone { margin-top: 26px; }
+.ed-bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-top: 3px double var(--rule); border-bottom: 3px double var(--rule);
+  padding: 6px 4px 4px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; box-shadow: 0 6px 8px -8px rgba(36, 28, 20, .45); }
+.ed-bar__k { font-family: var(--label); font-size: var(--fs-body); letter-spacing: .05em; }
+.ed-bar .mast__date { border: 0; padding: 0; margin: 0; font-size: var(--fs-sec); }
+.ed-bar__h { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); }
+.ed-bar .opts { flex-basis: 100%; min-height: 0; }
+.ed-bar .opts:empty { display: none; }
+
+/* News of the Times in the left column: one item under the other */
+.col--left .news { margin-top: 18px; }
+.col--left .news__grid { grid-template-columns: minmax(0, 1fr); }
+.col--left .news__it { border-left: 0; padding: 6px 0 10px; }
+.col--left .news__h { font-size: var(--fs-sec); }
+.col--left .news__it--top .news__h { font-size: var(--fs-sec); }
+.col--left .news__t { font-size: var(--fs-note); }
+.col--left .news__key .k { margin-left: 4px; }
+
+/* The money of this edition (market) */
+.edm { margin: 8px 0 14px; }
+.edm__grid { display: grid; grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; }
+.edm__grid > div { padding: 4px 16px; }
+.edm__grid > div + div { border-left: 1px solid var(--rule); }
+.edm__img { padding-left: 0 !important; display: grid; gap: 8px; align-content: start; }
+.edm__img img { width: 100%; height: auto; max-height: 120px; object-fit: contain; display: block; }
+.edm__txt p { margin: 0 0 8px; font-size: var(--fs-body); line-height: 1.4; }
+.edm__today { font-size: var(--fs-body) !important; }
+.edm__how { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); }
+.edm__ft { margin: 0 0 4px; font-size: var(--fs-note); }
+.edm__row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 5.4em; align-items: center; gap: 8px; font-size: var(--fs-note); padding: 2px 0; }
+.edm__bar { height: 12px; background: rgba(36, 28, 20, .06); }
+.edm__bar i { display: block; height: 100%; background: var(--ink-2); }
+.edm__row.on { color: var(--red); }
+.edm__row.on .edm__bar i { background: var(--red); }
+.edm__v { text-align: right; white-space: nowrap; }
+.edm__note { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 4px 0 0; }
+
+.z-in .ed-bar, .z-in .edm__how { display: none; }
+
+@media (max-width: 1100px) {
+  .page3 { grid-template-columns: minmax(0, 1fr); }
+  .page3 > .center { order: -1; padding: 0; }
+  .page3 > .col--left, .page3 > .col--side { border: 0; padding: 0; border-top: 3px double var(--rule); margin-top: 20px; padding-top: 8px; }
+  .edm__grid { grid-template-columns: minmax(0, 1fr); }
+  .edm__grid > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .edm__img { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ======== edition_v9 (2026-12-03 15:30) ======== */
+/* bigger text (Sara: "las letras de los textos en general") */
+
+.paper { max-width: 1900px; }
+.page3 { grid-template-columns: 250px minmax(0, 1fr) 250px; }
+.ad p { font-size: var(--fs-chart); }
+.ad h5 { font-size: var(--fs-note); }
+.body, .intro, .news__t { font-size: var(--fs-body) !important; }
+.r-sub, .small, .hint, .deck { font-size: var(--fs-note); }
+
+/* period chooser in the masthead */
+.mast__ed { font-size: var(--fs-sec); }
+.mast__per { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 6px; padding: 6px 0 4px; }
+.mast__per-k { font-family: var(--label); font-size: var(--fs-note); letter-spacing: .05em; margin-right: 6px; }
+.mast__per button { font: inherit; font-family: var(--display); font-size: var(--fs-sec); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--blue); cursor: pointer; padding: 2px 4px; min-height: 44px; }
+.mast__per button small { font-family: var(--text); font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); }
+.mast__per button.on { color: var(--red); border-bottom-color: var(--red); }
+.mast__per button:disabled { color: #a99f90; cursor: default; }
+.mast__per-sep { color: var(--ink-2); }
+.ed-bar #dP { color: var(--ink); border-bottom: 0; cursor: default; pointer-events: none; }
+.ed-bar #dP::after { content: none; }
+
+/* the money of the era, rows above the 1770–1810 line */
+.mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px 230px; align-items: end; }
+.mn-rows { display: grid; gap: 3px; }
+.mn-row, .mn-axis { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); align-items: center; gap: 8px; }
+.mn-row { all: unset; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); align-items: center; gap: 8px; cursor: pointer; min-height: 34px; }
+.mn-row:focus-visible { outline: 2px solid var(--blue); }
+.mn-rn { font-size: var(--fs-chart); line-height: 1.1; text-align: right; color: var(--blue); }
+.mn-row.on .mn-rn { color: var(--red); }
+.mn-tr { position: relative; height: 34px; margin: 0 10px; }
+.mn-tr i { position: absolute; top: 15px; height: 5px; background: #b9ab8d; border-radius: 2px; }
+.mn-row.on .mn-tr i, .mn-row:hover .mn-tr i { background: var(--ink-2); }
+.mn-tr img { position: absolute; top: 1px; height: 32px; width: auto; max-width: 74px; object-fit: contain; transform: translateX(-4px); box-shadow: 0 1px 2px rgba(36, 28, 20, .3); }
+.mn-mnote { font-size: var(--fs-chart); margin: 4px 0 2px; padding-left: 10.1em; min-height: 2.6em; }
+.mn-axis .mn-tl { margin: 2px 10px 0; }
+
+/* where they were hurt */
+.wounds { margin-top: 26px; }
+.wounds .head { text-align: center; }
+.wd-deck { text-align: center; font-size: var(--fs-body); max-width: 900px; margin: 6px auto 10px; }
+.wd-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 26px; align-items: start; }
+.wd-fig { position: relative; max-width: 520px; margin: 0 auto; }
+.wd-fig img { display: block; width: 100%; height: auto; }
+.wd-m { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--red); background: rgba(142, 29, 19, .78); color: #fff;
+  font: 600 0.9rem/1 var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; min-width: 32px; min-height: 32px; }
+.wd-m--ns { background: rgba(244, 237, 218, .85); color: var(--red); border-style: dashed; }
+.wd-m:hover, .wd-m.on { outline: 3px solid var(--blue); outline-offset: 2px; }
+.wd-lr { position: absolute; left: 0; right: 0; bottom: -4px; display: flex; justify-content: space-between; font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 0; }
+.wd-key { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 0 0 8px; }
+.wd-k { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: rgba(142, 29, 19, .78); border: 2px solid var(--red); vertical-align: middle; margin: 0 4px 0 10px; }
+.wd-k--ns { background: var(--paper); border-style: dashed; }
+.wd-t { font-family: var(--display); font-weight: 400; font-size: var(--fs-sec); margin: 0 0 6px; text-transform: capitalize; }
+.wd-hint { font-style: italic; color: var(--ink-2); }
+.wd-list { list-style: none; margin: 0; padding: 0; }
+.wd-list li { border-top: 1px solid var(--rule); padding: 6px 0; }
+.wd-q { margin: 0; font-size: var(--fs-body); line-height: 1.4; }
+.wd-who { margin: 2px 0 0; font-size: var(--fs-chart); color: var(--ink-2); }
+.wd-who a { color: var(--blue); }
+.wd-list--np .wd-q { font-size: var(--fs-note); }
+.wd-src { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin-top: 10px; }
+.z-in .wd-fig { max-width: 600px; }
+@media (max-width: 1100px) { .wd-grid { grid-template-columns: minmax(0, 1fr); } .mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px; } }
+
+/* v9 fixes after the first look: wider money line (big number moves below), smaller wound marks, bigger soldier */
+.mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: end; }
+.mn-fig { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--rule); display: flex; justify-content: center; align-items: baseline; gap: 14px; padding-top: 6px; flex-wrap: wrap; }
+.mn-fig .mn-rg { flex-basis: 100%; text-align: center; }
+.mn-tr { height: 44px; }
+.mn-tr i { top: 20px; }
+.mn-tr img { height: 42px; max-width: 96px; }
+.mn-row { min-height: 44px; }
+.wd-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.wd-fig { max-width: 620px; }
+.wd-m { min-width: 0; min-height: 0; font-size: var(--fs-chart); }
+
+/* ---- money rules from edition_v11.css (money_v11.js) ---- */
+.mn-title { font-size: var(--fs-h1); margin: 4px 0 2px; }
+.mn-deck { font-size: var(--fs-body); line-height: 1.42; text-align: justify; hyphens: auto; margin: 0 0 8px; }
+.mn-types { display: none; }
+.mn-ctl { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px 210px; gap: 8px; align-items: center; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 6px 0; }
+.mn-arr { font: inherit; font-size: 40px; line-height: 1; background: none; border: 0; color: var(--blue); cursor: pointer; height: 44px; }
+.mn-sl label { font-family: var(--label); font-size: var(--fs-chart); }
+.mn-sl input { width: 100%; accent-color: var(--blue); }
+.mn-j { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.mn-j button, .mn-anat { all: unset; cursor: pointer; color: var(--blue); text-decoration: underline; font-size: var(--fs-note); }
+.mn-fig { text-align: center; border-left: 1px solid var(--rule); }
+.mn-fig p { margin: 0; }
+.mn-m { font-family: var(--label); color: var(--red); }
+.mn-n { font-family: var(--display); font-size: var(--fs-h1); line-height: 1; }
+.mn-u { font-size: var(--fs-note); }
+.mn-rg { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); min-height: 1em; }
+.mn-one { text-align: center; font-size: var(--fs-body); margin: 6px 0; }
+.mn-bills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.mn-bills figure { margin: 0; text-align: center; }
+.mn-frame { position: relative; width: 100%; aspect-ratio: 250 / 118; border: 1.3px dashed #a8987f; }
+.mn-b { position: absolute; inset: 0; transform-origin: 50% 100%; transition: transform .4s; }
+.mn-b svg, .anat__bill { width: 100%; height: auto; display: block; }
+.mn-bills figcaption { display: grid; font-size: var(--fs-note); line-height: 1.25; margin-top: 4px; }
+.mn-bills figcaption b { font-family: var(--display); font-weight: 400; font-size: var(--fs-body); }
+.mn-s { color: var(--red); }
+.mn-t { color: var(--blue); }
+.mn-cap, .mn-src { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); text-align: center; margin: 4px 0; }
+.mn-curve { width: 100%; height: auto; display: block; font-family: var(--text); fill: var(--ink); margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .mn-b { transition: none; }
+}
+.mn-types > div { padding: 6px 12px; text-align: center; }
+.mn-types > div + div { border-left: 1px solid var(--rule); }
+.mn-types p { margin: 0; font-size: var(--fs-note); }
+.mn-k { font-family: var(--label); }
+.mn-tt { font-family: var(--display); font-size: var(--fs-sec) !important; }
+.anat { position: fixed; inset: 0; z-index: 60; }
+.anat__back { position: absolute; inset: 0; background: rgba(36, 28, 20, .6); }
+.anat__box { position: absolute; left: 50%; top: 5vh; transform: translateX(-50%); width: min(1040px, 94vw); max-height: 90vh; overflow: auto; background: var(--paper); border: 3px double var(--ink); padding: 24px 40px 28px; }
+.z-kick { font-family: var(--label); font-size: var(--fs-body); letter-spacing: 3px; text-align: center; margin: 0; }
+.anat__h { font-family: var(--display); font-weight: 400; font-size: var(--fs-h1); text-align: center; margin: 0 0 8px; }
+.anat__fig { position: relative; padding: 80px 220px 96px; }
+.anat__fig .lab { position: absolute; width: 190px; font-family: var(--label); font-size: var(--fs-body); line-height: 1.2; color: var(--blue); }
+.anat__fig .lab span { display: block; font-family: var(--text); font-size: var(--fs-note); color: var(--ink); }
+@media (max-width: 1000px) {
+  .mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+  .mn-fig { grid-column: 1 / -1; border-left: 0; }
+  .mn-bills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mn-deck { columns: 1; }
+  .anat__fig { padding: 10px; }
+  .anat__fig .lab { position: static; width: auto; margin: 6px 0; }
+}
+.mn-b img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mn-bills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 720px; margin: 0 auto; }
+.mn-frame { aspect-ratio: 481 / 175; }
+.mn-ti { display: block; width: 100%; height: 96px; object-fit: contain; margin: 2px 0 6px; }
+.mn-coin { height: 96px; }
+.anat__img { display: block; width: 100%; height: auto; }
+.mn-title { font-size: var(--fs-h1); text-align: center; }
+.mn-deck { text-align: center; font-size: var(--fs-body); max-width: 900px; margin: 0 auto 10px; }
+.mn-bills { max-width: 900px; }
+.mn-n { font-size: var(--fs-h1); }
+.mn-tl { position: relative; height: 60px; margin: 6px 10px 0; }
+.mn-tl__base { position: absolute; left: 0; right: 0; top: 16px; height: 3px; background: #cdbfa3; }
+.mn-tl__tk { position: absolute; top: 9px; height: 17px; border-left: 1px solid var(--ink-2); }
+.mn-tl__tk--s { top: 12px; height: 11px; }
+.mn-tl__tk b { position: absolute; top: 26px; left: -1.25em; font-weight: 400; font-size: var(--fs-chart); }
+.mn-tl__on { position: absolute; top: 7px; height: 21px; background: var(--blue); border-radius: 2px; }
+.mn-tl__on input { -webkit-appearance: none; appearance: none; position: absolute; left: -7px; top: -4px; width: calc(100% + 14px); height: 29px; margin: 0; background: transparent; cursor: pointer; }
+.mn-tl__on input::-webkit-slider-runnable-track { height: 29px; background: transparent; }
+.mn-tl__on input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 29px; background: var(--red); border: 2px solid var(--paper); border-radius: 3px; }
+.mn-tl__on input::-moz-range-track { background: transparent; }
+.mn-tl__on input::-moz-range-thumb { width: 10px; height: 25px; background: var(--red); border: 2px solid var(--paper); border-radius: 3px; }
+.mn-tl__on input:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.mn-tlab { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 2px 0 0; text-align: center; }
+.mn-tlab__on { display: inline-block; width: 26px; height: 9px; background: var(--blue); vertical-align: middle; margin-right: 4px; }
+.mn-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px 230px; align-items: end; }
+.mn-rows { display: grid; gap: 3px; }
+.mn-row, .mn-axis { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); align-items: center; gap: 8px; }
+.mn-row { all: unset; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); align-items: center; gap: 8px; cursor: pointer; min-height: 34px; }
+.mn-row:focus-visible { outline: 2px solid var(--blue); }
+.mn-rn { font-size: var(--fs-chart); line-height: 1.1; text-align: right; color: var(--blue); }
+.mn-row.on .mn-rn { color: var(--red); }
+.mn-tr { position: relative; height: 34px; margin: 0 10px; }
+.mn-tr i { position: absolute; top: 15px; height: 5px; background: #b9ab8d; border-radius: 2px; }
+.mn-row.on .mn-tr i, .mn-row:hover .mn-tr i { background: var(--ink-2); }
+.mn-tr img { position: absolute; top: 1px; height: 32px; width: auto; max-width: 74px; object-fit: contain; transform: translateX(-4px); box-shadow: 0 1px 2px rgba(36, 28, 20, .3); }
+.mn-mnote { font-size: var(--fs-chart); margin: 4px 0 2px; padding-left: 10.1em; min-height: 2.6em; }
+.mn-axis .mn-tl { margin: 2px 10px 0; }
+@media (max-width: 1100px) {
+  .mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+}
+.mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: end; }
+.mn-fig { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--rule); display: flex; justify-content: center; align-items: baseline; gap: 14px; padding-top: 6px; flex-wrap: wrap; }
+.mn-fig .mn-rg { flex-basis: 100%; text-align: center; }
+.mn-tr { height: 44px; }
+.mn-tr i { top: 20px; }
+.mn-tr img { height: 42px; max-width: 96px; }
+.mn-row { min-height: 44px; }
+.mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px 260px; align-items: center; }
+.mn-fig { grid-column: auto; display: block; border-top: 0; border-left: 1px solid var(--rule); padding-top: 0; }
+.mn-n { font-size: var(--fs-h1); }
+@media (max-width: 1100px) {
+  .mn-ctl { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+  .mn-fig { grid-column: 1 / -1; border-left: 0; }
+}
+
+/* ================= SYSTEM v16 (Sara 2026-12-04/05) =================
+   Double Pica = masthead, titles, big figures · Fell English SC = section names, labels · Garamond = text, numbers, notes, charts.
+   7 sizes · lines: double 3px between sections, 1px between stories and columns, dotted grey inside a story.
+   Red = highlight a data point / where you are · Blue = clickable (dotted underline, solid on hover). */
+:root { --ink-3: #a0978a; --blue: #1f4a7a;
+  --fs-mast: clamp(3.2rem, 7.5vw, 7rem); --fs-h1: clamp(2.4rem, 4vw, 3.6rem);
+  --fs-h2: 1.8rem; --fs-sec: 1.2rem; --fs-body: 1.15rem; --fs-note: 0.95rem; --fs-chart: 0.85rem; }
+body { font-size: var(--fs-body); }
+.small, .picks__how, .map__cap, .r-sub, .r-foot, .pen-src, .src, .dd__note, .hint, .evo-legend, .news__key { font-size: var(--fs-note); }
+/* the whole width, a minimal side margin; side columns 250px */
+.paper { max-width: none !important; margin: 0; padding-left: 12px; padding-right: 12px; }
+.page3 { grid-template-columns: 250px minmax(0, 1fr) 250px; }
+/* clickable = blue */
+.dl { color: var(--blue); border-bottom: 1px dotted var(--blue); } .dl:hover { border-bottom-style: solid; }
+.opts span { color: var(--blue); } .opts span:hover, .opts span.on { border-bottom: 1px solid var(--blue); }
+.ln .n:hover, .ln .p:hover { color: var(--blue); }
+.pick input { accent-color: var(--blue); }
+.dd__btn { color: var(--blue); }
+.ln .d { border-bottom-color: var(--ink-3); }
+
+/* Not worth a Continental: only the bills that grow and shrink, moved by month (no rows of money, no curve, no anatomy) */
+.mn-curve, .mn-anat, .mn-rows, .mn-mnote, .mn-types { display: none !important; }
+.mn-tl__tk, .mn-tl__base { display: none !important; }
+.mn-tl__on { left: 0 !important; width: 100% !important; }
+
+/* ======================================================================
+   from layout_v16.css
+   ====================================================================== */
+/* layout_v16.css (2026-12-05) — edition_v16 over edition_v16.css: section menu, top bands, edition bar, engravings, Year by Year folded, IV The Pension. */
+html { scroll-behavior: smooth; }
+#z-money, #z-market, #z-bread, #pension-iv, #news, #sources { scroll-margin-top: 130px; }
+.mast__ed { border-bottom: 0; }
+
+/* section menu */
+.secnav { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); border-bottom: 3px double var(--rule); margin-top: 6px; }
+.secnav a { flex: 1; text-align: center; font-family: var(--label); font-size: var(--fs-note); letter-spacing: .06em; color: var(--blue); text-decoration: none; padding: 8px 6px; }
+.secnav a + a { border-left: 1px solid var(--rule); }
+.secnav a:hover { text-decoration: underline dotted; }
+
+/* top bands: the whole width */
+.band { display: grid; align-items: center; border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.band > * { padding: 0 22px; min-width: 0; }
+.band > * + * { border-left: 1px solid var(--rule); }
+.band > :first-child { padding-left: 0; } .band > :last-child { padding-right: 0; }
+.band--reader { grid-template-columns: 250px minmax(0, 1fr) 320px; }
+.band--explore { grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1fr) 250px; border-bottom: 3px double var(--rule); }
+.band__img .eng { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+.band__reader { text-align: center; }
+.band__t { font-family: var(--display); font-weight: 400; font-style: italic; font-size: var(--fs-h2); margin: 0 0 8px; }
+.band__reader p { margin: 0 auto 6px; max-width: 48em; }
+.band__how ol { margin: 4px 0 0; padding-left: 1.3em; } .band__how li { margin: 0 0 6px; }
+.band__lab p { font-size: var(--fs-note); margin: 4px 0 0; }
+.band__map .map { max-height: 300px; }
+.band__per .mast__per { justify-content: flex-start; padding: 0; }
+.band .sec-t { margin-top: 0; }
+
+/* edition bar: region and period, from Prices Current to the Pension */
+.ed-bar .per-pick { display: inline-flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
+.ed-bar .per-pick button { font: inherit; font-family: var(--display); font-size: var(--fs-body); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--blue); cursor: pointer; padding: 2px 4px; }
+.ed-bar .per-pick button.on { color: var(--red); border-bottom-color: var(--red); }
+.ed-bar .per-pick button:disabled { color: var(--ink-3); cursor: default; }
+
+/* engravings: one small size, like the stock cuts of the papers */
+.news__it img { width: auto; max-width: 100%; height: 84px; object-fit: contain; display: block; margin: 6px auto 4px; }
+.ad--cut .eng { display: block; height: 70px; width: auto; max-width: 100%; margin: 4px auto; }
+
+/* Year by Year: folded editorial feature */
+.yby { margin: 22px 0; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); }
+.yby > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 8px 0; }
+.yby > summary::-webkit-details-marker { display: none; }
+.yby__h { font-family: var(--label); font-size: var(--fs-sec); letter-spacing: .08em; }
+.yby__d { font-style: italic; color: var(--ink-2); font-size: var(--fs-note); }
+.yby__o { font-family: var(--label); color: var(--blue); }
+.yby[open] .yby__o { font-size: 0; } .yby[open] .yby__o::after { content: 'Close ▴'; font-size: var(--fs-body); }
+.yby .evo { margin: 6px 0 14px; border-top: 0; }
+
+/* IV · The Pension */
+.pen4 { margin-top: 30px; }
+.pen4 > .sec-t { margin-top: 18px; }
+.pb-goods { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+.pb-g { margin: 0; padding: 6px 8px; text-align: center; }
+.pb-g + .pb-g { border-left: 1px dotted var(--ink-3); }
+.pb-g img, .pb-g__none { display: block; height: 80px; width: auto; max-width: 100%; margin: 0 auto 4px; object-fit: contain; }
+.pb-g__none { width: 60px; border: 1px dashed var(--ink-3); }
+.pb-g figcaption { display: grid; font-size: var(--fs-note); line-height: 1.25; }
+.pb-g figcaption b { font-weight: 400; font-family: var(--label); }
+.pb-g figcaption span { font-size: var(--fs-chart); color: var(--ink-2); }
+.pb-g .pb-g__p { font-family: var(--display); font-size: var(--fs-sec); color: var(--ink); }
+.pb-g--off { opacity: .45; }
+.pb-total { grid-column: 1 / -1; text-align: center; margin: 6px 0 0; }
+.pb-total b { font-family: var(--display); font-weight: 400; font-size: var(--fs-h2); }
+.pb-soldiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
+.pb-s { margin: 0; padding: 0 22px; text-align: center; }
+.pb-s + .pb-s { border-left: 1px solid var(--rule); }
+.pb-s__fig { position: relative; display: inline-block; height: 330px; }
+.pb-s__fig img { height: 100%; width: auto; display: block; }
+.pb-m { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--red); border: 2px solid var(--paper); box-shadow: 0 0 0 1.5px var(--red); }
+.pb-m--ns { background: rgba(244, 237, 218, .7); border: 3px dashed var(--red); box-shadow: none; }
+.pb-m--key { position: static; display: inline-block; margin: 0 4px; vertical-align: middle; width: 12px; height: 12px; }
+.pb-s figcaption p { margin: 0 0 5px; }
+.pb-s__rank { font-family: var(--label); letter-spacing: .08em; border-top: 3px double var(--rule); padding-top: 6px; }
+.pb-s__name { font-family: var(--display); font-size: var(--fs-h2); line-height: 1.1; }
+.pb-s__name span { display: block; font-family: var(--text); font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); }
+.pb-s__where { font-family: var(--label); font-size: var(--fs-note); color: var(--red); }
+.pb-s__q { font-style: italic; font-size: var(--fs-note); line-height: 1.35; border-top: 1px dotted var(--ink-3); border-bottom: 1px dotted var(--ink-3); padding: 6px 0; }
+.pb-s__frac { font-size: var(--fs-note); }
+.pb-s__n { font-family: var(--display); font-size: var(--fs-h1); line-height: 1; color: var(--red); margin-top: 6px !important; }
+.pb-s__nl { font-size: var(--fs-note); font-style: italic; color: var(--ink-2); }
+.pb-s__src { color: var(--blue); text-decoration: none; border-bottom: 1px dotted var(--blue); font-size: var(--fs-note); }
+.pb-key, .pb-note { text-align: center; max-width: 60em; margin: 8px auto 0; }
+.pen-detail { margin-top: 14px; border-top: 1px solid var(--rule); }
+.pen-detail > summary { cursor: pointer; font-family: var(--label); color: var(--blue); padding: 8px 0; list-style: none; text-align: center; }
+.pen-detail > summary::-webkit-details-marker { display: none; }
+.pen-detail .pen { margin-top: 0; border-top: 0; }
+
+@media (max-width: 1100px) {
+  .band--reader, .band--explore { grid-template-columns: minmax(0, 1fr); }
+  .band > * { padding: 10px 0; } .band > * + * { border-left: 0; border-top: 1px solid var(--rule); }
+  .pb-goods { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pb-soldiers { grid-template-columns: minmax(0, 1fr); }
+  .pb-s + .pb-s { border-left: 0; border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 14px; }
+}
+
+/* ======================================================================
+   from layout_v17.css
+   ====================================================================== */
+/* layout_v17.css (2026-12-05) — the frame of front_page_mockup_v1: a 1500px newspaper page (scaled to the window by top_v17.js),
+   rows of cells divided by rules, stories as strips under a double rule, region and period menus at the top, motto. */
+.paper { width: 1500px; max-width: none !important; margin: 0 auto !important; padding: 16px 22px 30px !important; }
+html { font-size: 100%; }
+:root { --fs-mast: 84px; --fs-h1: 44px; --fs-h2: 28px; --fs-sec: 19px; --fs-body: 17px; --fs-note: 14.5px; --fs-chart: 13px; }
+body { font-size: var(--fs-body); line-height: 1.4; }
+.mast__title { font-size: var(--fs-mast) !important; margin: 10px 0 2px; }
+.mast__sub { text-align: center; font-family: var(--label); font-size: 22px; letter-spacing: .22em; margin: 0 0 6px; }
+.mast__ed { font-size: var(--fs-note); }
+.secnav a { font-size: var(--fs-sec); }
+/* top rows */
+.band--reader { grid-template-columns: 230px minmax(0, 1fr) 300px; }
+.band--explore { grid-template-columns: 230px minmax(0, 1fr) 230px 230px 230px; }
+.band__img .eng { max-height: 130px; width: auto; }
+.band__map .map { max-height: 220px; }
+.band__sel .sec-t { text-align: center; border: 0; }
+.topsel { width: 100%; font: inherit; font-family: var(--display); font-size: 20px; color: var(--blue); background: var(--card); border: 1px solid var(--ink); padding: 6px 10px; cursor: pointer; }
+.topsel option:disabled { color: var(--ink-3); }
+/* three columns */
+.page3 { grid-template-columns: 230px minmax(0, 1fr) 230px !important; margin-top: 12px; }
+.page3 > .center { padding: 0 20px; }
+/* stories as strips: double rule, small caps title with its roman numeral */
+.center h3.head.zt { font-size: 24px; letter-spacing: .14em; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); padding: 6px 0 4px; margin: 18px 0 8px; }
+.center h3.head.zt .zo { font-family: var(--text); font-size: var(--fs-note); letter-spacing: 0; font-style: italic; }
+.ed-bar { font-size: var(--fs-note); }
+/* notices: small stock cuts */
+.ad--cut .eng { height: 62px; }
+.motto { font-family: var(--display); font-style: italic; font-size: 32px; text-align: center; border-top: 3px double var(--rule); margin: 14px 0 0; padding-top: 8px; }
+#mast-per[hidden] { display: none !important; }
+.topsel { font-size: 17px; padding: 6px 8px; }
+
+/* ======================================================================
+   from layout_v18.css
+   ====================================================================== */
+/* layout_v18.css (2026-12-06) — the top of Sara's new sketch: dateline row, masthead in capitals, menu, ornament;
+   map + legend | Select your Edition | engraving; To the Reader at the head of the centre; How to Explore boxed at the head of the right column. */
+.mast__top { font-size: var(--fs-body); font-style: italic; border-bottom: 1px solid var(--rule); padding: 2px 0 4px; }
+.mast__dl { font-style: italic; font-family: var(--display); font-size: 20px; }
+.mast__title { font-family: var(--display) !important; font-variant: small-caps; letter-spacing: .02em; font-size: 92px !important; line-height: 1; margin: 8px 0 6px !important; }
+.secnav { border-top: 1px solid var(--rule); border-bottom: 3px double var(--rule); margin-top: 0; }
+.secnav a { font-variant: normal; font-size: 21px; padding: 7px 4px; }
+.orn { text-align: center; font-size: 22px; line-height: 1; margin: -12px 0 0; position: relative; }
+header .orn span, header .orn { color: var(--ink); }
+header .orn { background: none; }
+/* the edition row */
+.band--edition { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 300px; border-bottom: 3px double var(--rule); padding: 10px 0; }
+.ed-map { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 14px; align-items: center; }
+.ed-map .map { max-height: 210px; width: 100%; }
+.ed-map .map__cap { margin: 2px 0 0; text-align: center; }
+.maplegend { list-style: none; margin: 0; padding: 0; }
+.maplegend li { display: flex; align-items: center; gap: 10px; padding: 5px 0; cursor: pointer; color: var(--blue); font-size: var(--fs-body); }
+.maplegend li:hover { text-decoration: underline dotted; }
+.maplegend i { display: inline-block; width: 30px; height: 18px; border: 1px solid var(--ink); background: var(--paper); }
+.maplegend li.on { color: var(--red); }
+.maplegend li.on i { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, var(--paper) 1px 5px); }
+.ed-select { text-align: center; }
+.ed-select__t { display: flex; align-items: center; gap: 14px; font-family: var(--label); font-weight: 400; font-size: 24px; letter-spacing: .08em; margin: 0 0 10px; }
+.ed-select__t::before, .ed-select__t::after { content: ''; flex: 1; border-top: 1px solid var(--rule); }
+.ed-select__two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ed-select__two label { display: grid; gap: 6px; }
+.ed-select__two .sec-t { border: 0; margin: 0; font-size: 20px; }
+.ed-select .topsel { font-size: 20px; padding: 8px 10px; }
+.ed-select .orn { margin: 12px 0 0; border-top: 1px solid var(--rule); padding-top: 0; }
+.band--edition .band__img .eng { max-height: 170px; }
+/* To the Reader, head of the centre */
+.reader2 { text-align: center; border-bottom: 1px solid var(--rule); padding: 4px 0 12px; }
+.reader2__t { font-family: var(--label); font-weight: 400; font-size: 40px; letter-spacing: .12em; margin: 0; }
+.reader2__s { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 32px; margin: 2px 0 10px; }
+.reader2 p { max-width: 44em; margin: 0 auto 8px; font-size: 18px; }
+/* How to Explore, boxed, head of the right column */
+.how2 { border: 1px solid var(--rule); padding: 10px 12px 6px; margin-bottom: 14px; }
+.how2__t { font-family: var(--label); font-weight: 400; font-size: 21px; text-align: center; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.how2 ol { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.how2 li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; margin: 0 0 9px; font-size: var(--fs-note); }
+.how2 li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--ink-2); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 16px; }
+/* News, boxed heading, first in the left column */
+.col--left .news { margin-top: 0; }
+.col--left .news > .head { border: 1px solid var(--rule); padding: 8px 4px; font-size: 22px; line-height: 1.15; }
+.col--left .kicker { margin-top: 16px; }
+
+/* ======================================================================
+   from layout_v19.css
+   ====================================================================== */
+/* layout_v19.css (2026-12-06) — smaller region names on the map, so they do not overlap (the legend names the regions too) */
+#map text.rl { font-size: 20px !important; letter-spacing: .5px; }
+
+/* ======================================================================
+   from layout_v20.css
+   ====================================================================== */
+/* layout_v20.css (2026-12-06) — notices in the side columns with Sara's engravings, as in the papers' stock cuts:
+   some on top, some beside the text, some without; three sizes. The notices stay faded (not data); the engravings a little less. */
+.ad--img { opacity: .72; overflow: hidden; }
+.ad .cut { display: block; height: auto; }
+.cut--top { margin: 4px auto 6px; }
+.cut--fl { float: left; margin: 2px 10px 4px 0; }
+.cut--fr { float: right; margin: 2px 0 4px 10px; }
+.cut--top.cut--l { width: 92%; } .cut--top.cut--m { width: 62%; } .cut--top.cut--s { width: 40%; }
+.cut--fl.cut--m, .cut--fr.cut--m { width: 48%; } .cut--fl.cut--s, .cut--fr.cut--s { width: 34%; }
+.ad--img h5 { clear: none; }
+.ad--img .ad__src { clear: both; }
+.news__it img { height: auto; width: 70%; max-height: 120px; object-fit: contain; }
+.news__it:nth-child(2n) img { width: 45%; }
+.ad--img p { text-align: left; hyphens: auto; }
+
+/* ======================================================================
+   from layout_v22.css
+   ====================================================================== */
+/* layout_v22.css (2026-12-06) — top row: How to Explore | map + legend (region) | the edition bar (period as text, newspaper style) | engraving */
+.band--edition2 { display: grid; grid-template-columns: 250px minmax(0, 1.3fr) minmax(0, 1fr) 190px; align-items: center; border-bottom: 3px double var(--rule); padding: 10px 0; }
+.band--edition2 > * { padding: 0 20px; min-width: 0; }
+.band--edition2 > * + * { border-left: 1px solid var(--rule); }
+.band--edition2 > :first-child { padding-left: 0; } .band--edition2 > :last-child { padding-right: 0; }
+.band--edition2 .how2 { margin: 0; }
+.ed-pick { text-align: center; }
+.ed-pick__t { font-family: var(--label); font-weight: 400; font-size: 22px; letter-spacing: .08em; margin: 0 0 6px; display: flex; gap: 12px; align-items: center; }
+.ed-pick__t::before, .ed-pick__t::after { content: ''; flex: 1; border-top: 1px solid var(--rule); }
+/* the edition bar, now still, in the top row */
+.ed-pick .ed-bar { position: static !important; border: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important; margin: 0 !important;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--fs-body); }
+.ed-pick .ed-bar .ed-bar__h { display: none; }
+.ed-pick .ed-bar .mast__date { font-size: 20px !important; }
+.ed-pick .per-pick { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
+.ed-pick .per-pick button { font-size: 19px !important; }
+.band--edition2 .band__img .eng { width: 100%; max-height: 150px; object-fit: contain; }
+
+/* ======================================================================
+   from layout_v23.css
+   ====================================================================== */
+/* layout_v23.css (2026-12-06) — top row after Sara's drawing:
+   How to Explore | Your Edition (over two cells: Choose your region = map + legend | Choose your period) | ship */
+.band3 { display: grid; grid-template-columns: 260px minmax(0, 1fr) 230px; border-bottom: 3px double var(--rule); }
+.band3 > * { min-width: 0; padding: 0 20px 12px; }
+.band3 > * + * { border-left: 1px solid var(--rule); }
+.band3 > :first-child { padding-left: 0; } .band3 > :last-child { padding-right: 0; }
+.b3-h { font-family: var(--label); font-weight: 400; font-size: 24px; letter-spacing: .08em; margin: 0 0 8px; padding: 8px 0 6px; border-bottom: 1px solid var(--rule); text-align: center; }
+.b3-how ol { margin: 6px 0 0; padding-left: 1.4em; font-size: var(--fs-body); }
+.b3-how li { margin: 0 0 10px; }
+.b3-two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.b3-two > * { min-width: 0; padding: 0 18px; }
+.b3-two > :first-child { padding-left: 0; } .b3-two > * + * { border-left: 1px solid var(--rule); padding-right: 0; }
+.b3-k { font-family: var(--label); font-weight: 400; font-size: 19px; letter-spacing: .06em; margin: 2px 0 6px; }
+.b3-reg .ed-map { grid-template-columns: minmax(0, 1fr) 150px; }
+/* period: only the list of periods, one per line */
+.b3-per .ed-bar { position: static !important; border: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important; margin: 0 !important; display: block; }
+.b3-per .ed-bar > :not(.per-pick) { display: none !important; }
+.b3-per .per-pick { display: flex !important; flex-direction: column; align-items: flex-start; gap: 4px; }
+.b3-per .per-pick .mast__per-sep { display: none; }
+.b3-per .per-pick button { font-family: var(--display); font-size: 21px !important; padding: 2px 0; text-align: left; }
+.b3-img { display: flex; align-items: center; justify-content: center; }
+.b3-img .eng { width: 100%; max-height: 190px; object-fit: contain; }
+/* How to Explore: numbers centred inside their circles */
+.b3-how ol { list-style: none; counter-reset: step; padding: 0; margin: 8px 0 0; }
+.b3-how li { counter-increment: step; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; align-items: center; margin: 0 0 12px; line-height: 1.3; }
+.b3-how li::before { content: counter(step); box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--ink);
+  display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 17px; line-height: 1; color: var(--ink); background: none; }
+.b3-how li > span { display: block; }
+
+/* ======================================================================
+   from money_v21.css
+   ====================================================================== */
+/* money_v21.css (2026-12-06) — The Money in Your Pocket (periods other than the war) */
+#money[hidden], #money-coins[hidden] { display: none !important; }
+.mc-kick { font-family: var(--display); font-style: italic; font-size: var(--fs-h2); text-align: center; margin: 4px 0 4px; }
+.mc-deck { text-align: center; max-width: 52em; margin: 0 auto 10px; }
+.mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.mc { margin: 0; padding: 10px 14px; text-align: center; }
+.mc + .mc { border-left: 1px solid var(--rule); }
+.mc-img { display: flex; justify-content: center; gap: 6px; height: 96px; align-items: center; margin-bottom: 6px; }
+.mc-img img { max-height: 96px; max-width: 100%; width: auto; }
+.mc-none { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--ink-2); }
+.mc h4 { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.1; margin: 0 0 2px; }
+.mc-cap { font-size: var(--fs-chart); font-style: italic; color: var(--ink-2); margin: 0; }
+.mc-what { font-size: var(--fs-note); line-height: 1.3; margin: 4px 0 6px; min-height: 3.9em; }
+.mc-l { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: baseline; text-align: left; font-size: var(--fs-note); border-top: 1px dotted var(--ink-3); padding: 3px 0; margin: 0; }
+.mc-l b { font-family: var(--display); font-weight: 400; font-size: 18px; }
+.mc-u { color: var(--ink); min-width: 3.2em; text-align: right; }
+.mc-t { font-size: var(--fs-note); font-style: italic; color: var(--ink-2); margin: 4px 0 0; border-top: 1px dotted var(--ink-3); padding-top: 3px; }
+.mc-src { font-size: var(--fs-note); font-style: italic; color: var(--ink-2); text-align: center; margin: 6px 0 0; }
+.mc-l b { white-space: nowrap; font-size: 17px; }
+.mc-l span:first-child { font-size: var(--fs-chart); }
+
+/* ======================================================================
+   from money_v24.css
+   ====================================================================== */
+/* money_v24.css (2026-12-06) — over money_v21.css: lines keep inside their column (half joe ran over the margin) */
+.mc-l { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
+.mc-l span:first-child { overflow-wrap: anywhere; }
+.mc-img img { filter: drop-shadow(0 1px 0 rgba(36, 28, 20, .12)); }
+
+/* ======================================================================
+   from layout_v24.css
+   ====================================================================== */
+/* layout_v24.css (2026-12-06) — Sara's notes of 6 Dec:
+   1. the open-detail box (receipt, bread) fits the window whatever the page scale (--zf from top_v24.js): it scrolls to the end;
+   2. How to Explore: the basket engraving under the steps, a printer's hand pointing to Your Edition;
+   3. the ship at the right of the top row replaced by the printing press;
+   4. Prices Current: the compare chart as lines (edition_v24.js). */
+.z-box { top: calc(3vh / var(--zf, 1)); max-height: calc(94vh / var(--zf, 1)); }
+
+.b3-how { display: flex; flex-direction: column; }
+.b3-how__img { margin: auto 0 0; padding-top: 8px; text-align: center; }
+.b3-how__img img { width: auto; max-width: 80%; max-height: 120px; height: auto; display: inline-block; }
+.b3-hand { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 6px 0 0; font-family: var(--display); font-style: italic; font-size: var(--fs-body, 1.15rem); color: var(--ink); }
+.b3-hand__g { font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', serif; font-style: normal; font-size: 38px; line-height: 1; }
+
+.b3-img { display: flex; align-items: center; justify-content: center; }
+.b3-img .eng--press { width: 100%; height: auto; max-height: 240px; object-fit: contain; }
+
+.hl { width: 100%; height: auto; color: var(--ink); overflow: visible; }
+.hl-note { margin: 2px 0 0; font-style: italic; color: var(--ink-2); }
+/* foot of How to Explore: basket + hand on one line */
+.b3-how__foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; padding-top: 6px; }
+.b3-how__foot .b3-how__img { margin: 0; padding: 0; flex: 0 0 auto; }
+.b3-how__foot .b3-how__img img { max-height: 110px; max-width: 120px; }
+.b3-how__foot .b3-hand { margin: 0 0 10px; text-align: right; line-height: 1.15; }
+.b3-how__foot .b3-hand span:first-child { white-space: nowrap; font-size: 0.95rem; }
+
+/* ======================================================================
+   from bread_v25.css
+   ====================================================================== */
+/* bread_v25.css (2026-12-06) — the balance never wider than this, so the bread stays the subject */
+.bb-scale svg { display: block; width: 100%; max-width: 520px; margin: 0 auto; }
+.bb-scale svg { overflow: visible; }
+
+/* ======================================================================
+   from pension_v31.css
+   ====================================================================== */
+/* pension_v31.css (2026-12-06) — MOCKUP: IV · The Pension as one ledger */
+.pl-unit { display: grid; grid-template-columns: 130px minmax(0, 1fr) 150px; gap: 18px; align-items: center; border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0; margin-top: 8px; }
+.pl-unit__b img { width: 130px; height: auto; display: block; }
+.pl-k { font-family: var(--label); letter-spacing: .14em; font-size: 13px; text-transform: uppercase; margin: 0; color: var(--ink-2); }
+.pl-unit__h { font-family: var(--display); font-size: 24px; margin: 2px 0 8px; line-height: 1.1; }
+.pl-goods { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.pl-g { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+.pl-g img { height: 26px; width: auto; }
+.pl-g b { font-weight: 400; } .pl-g i { font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.pl-g--off { opacity: .4; }
+.pl-unit__p { text-align: center; border-left: 1px solid var(--ink); padding-left: 14px; }
+.pl-unit__p span { display: block; font-style: italic; font-size: 14px; color: var(--ink-2); }
+.pl-unit__p b { font-family: var(--display); font-weight: 400; font-size: 40px; }
+.pl-ret { font-family: var(--display); font-weight: 400; font-variant: small-caps; letter-spacing: .04em; font-size: 30px; text-align: center; margin: 18px 0 0; }
+.pl-ret__d { text-align: center; font-style: italic; margin: 2px 0 10px; }
+.pl-tab { border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); }
+.pl-hd, .pl-row { display: grid; grid-template-columns: 230px minmax(0, 1.1fr) 110px minmax(0, 1.3fr); gap: 0; }
+.pl-hd > span { font-family: var(--label); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-bottom: 1px solid var(--ink); text-align: center; }
+.pl-row > * { padding: 12px; } .pl-row > * + *, .pl-hd > * + * { border-left: 1px dotted var(--ink-3); }
+.pl-row + .pl-row { border-top: 1px solid var(--ink); }
+.pl-man { display: flex; gap: 10px; align-items: center; }
+.pl-fig { position: relative; height: 170px; flex: 0 0 auto; }
+.pl-fig img { height: 100%; width: auto; display: block; }
+.pl-fig .pb-m { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
+.pl-rank { font-family: var(--label); letter-spacing: .1em; font-size: 14px; margin: 0; }
+.pl-name { font-family: var(--display); font-size: 22px; line-height: 1.1; margin: 2px 0; }
+.pl-st { font-size: 13px; color: var(--ink-2); margin: 0; }
+.pl-q p { font-style: italic; font-size: 15.5px; line-height: 1.35; margin: 0 0 6px; }
+.pl-q .pl-where { font-style: normal; color: var(--red); font-size: 14px; }
+.pl-q a { font-size: 14px; }
+.pl-pen { text-align: center; align-self: center; }
+.pl-frac { font-size: 15px; margin: 0; } .pl-usd { font-family: var(--display); font-size: 36px; margin: 0; line-height: 1.05; } .pl-yr { font-style: italic; font-size: 14px; margin: 0; color: var(--ink-2); }
+.pl-bk { align-self: center; }
+.pl-bs { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+.pl-b { position: relative; display: inline-block; width: 78px; height: 73px; }
+.pl-b img { width: 78px; height: auto; display: block; }
+.pl-ghost { opacity: .16; }
+.pl-cut { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; border-right: 1.5px dashed var(--red); }
+.pl-cut img { width: 78px; max-width: none; }
+.pl-n { margin: 6px 0 0; font-size: 15px; } .pl-n b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--red); }
+
+/* ======================================================================
+   from pension_v33.css
+   ====================================================================== */
+/* pension_v33.css (2026-12-07) — over pension_v31.css: estimated goods, place label */
+.pl-g--est { opacity: .75; }
+.pl-g--est img { opacity: .55; filter: grayscale(.4); }
+.pl-g--est i { font-style: italic; color: var(--red); }
+.pl-est { display: block; font-style: italic; font-size: 13px; color: var(--red); margin-top: 2px; }
+.pl-place { font-style: italic; font-size: 15px; color: var(--red); margin: 0 0 6px; line-height: 1.3; }
+
+/* ======================================================================
+   from pension_v35.css
+   ====================================================================== */
+/* pension_v35.css (2026-12-07) — over pension_v33.css: added .pl-note for Kesselbach back-wounds note */
+.pl-g--est { opacity: .75; }
+.pl-g--est img { opacity: .55; filter: grayscale(.4); }
+.pl-g--est i { font-style: italic; color: var(--red); }
+.pl-est { display: block; font-style: italic; font-size: 13px; color: var(--red); margin-top: 2px; }
+.pl-place { font-style: italic; font-size: 15px; color: var(--red); margin: 0 0 6px; line-height: 1.3; }
+.pl-note { font-size: 12px; color: var(--ink-2); margin-top: 4px; font-style: italic; }
+
+/* ======================================================================
+   from bread_balance_v1.css
+   ====================================================================== */
+/* bread_balance_v1.css (2026-11-28, bread chat) — styles for the bread balance. Uses the variables of
+   sketches/edition_sketch.css (--ink, --ink-2, --paper, --rule, --red, --display, --text, --label). */
+.bb { color: var(--ink); }
+.bb svg { width: 100%; height: auto; display: block; color: var(--ink); overflow: visible; }
+.bb svg text { fill: currentColor; }
+.bb-scale { margin: 0; }
+.bb-intro { margin-bottom: 6px; }
+.bb-verdict { font-family: var(--display); font-size: 1.7rem; line-height: 1.05; text-align: center; margin: 6px 0 4px; }
+.bb-nums { font-size: 0.85rem; text-align: center; color: var(--ink-2); margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+.bb-center { text-align: center; margin: 0 0 6px; }
+.bb-choose { text-align: center; font-family: var(--label); font-size: 1rem; letter-spacing: 0.04em; margin: 0 0 4px; }
+.bb-choose--small { font-family: var(--text); font-size: 0.85rem; letter-spacing: 0; font-style: italic; }
+.bb-link { font: inherit; color: inherit; background: none; border: 0; padding: 6px 2px; min-height: 32px; cursor: pointer; border-bottom: 1px solid transparent; }
+.bb-link:hover:not(:disabled) { color: var(--red); }
+.bb-link.on { color: var(--red); border-bottom-color: var(--red); }
+.bb-link:disabled { color: var(--ink-2); opacity: 0.45; cursor: default; }
+.bb-link:focus-visible, .bb-pick:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.bb-nav { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-style: italic; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 8px 0 10px; }
+.bb-count { color: var(--ink-2); font-size: 0.8rem; }
+.bb-strip { border-top: 3px double var(--rule); padding-top: 6px; margin-bottom: 8px; }
+.bb-strip__t { font-family: var(--label); font-size: 0.95rem; letter-spacing: 0.06em; text-align: center; margin: 0; }
+.bb-pick { cursor: pointer; }
+.bb-links { text-align: center; }
+.bb .src a { color: inherit; }
+.bb-choose--single { font-size: 0.78rem; color: var(--ink-2); }
+
+/* ======================================================================
+   from edition_v41.css
+   ====================================================================== */
+/* edition_v41.css (2026-12-08) = edition_v40.css + v41 changes:
+   - Sticky bar with section links and region/period selects
+   - The Money: coin cards in dollars only, state-by-state rates in + Notes
+   - Bread main view: all in dollars (oz for one cent), fixed price box, flour box, loaf row
+   - Bread detail: its own region/period filters, charts with axes
+   - No more "↑ Change region or period" links
+*/
+/* Sources toggle */
+.sources-detail { margin-top: 8px; }
+.sources-detail > summary {
+  cursor: pointer;
+  font-family: var(--label);
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  list-style: none;
+  padding: 4px 0 8px;
+}
+.sources-detail > summary::-webkit-details-marker { display: none; }
+.sources-detail > summary::before { content: '+ '; }
+.sources-detail[open] > summary::before { content: '− '; }
+.sources-detail > summary:focus-visible { outline: 1px dotted var(--ink); }
+
+/* "+ Notes" toggle component (universal) */
+.notes-toggle {
+  margin-top: 6px;
+}
+.notes-toggle > summary {
+  cursor: pointer;
+  font-family: var(--label);
+  font-size: 0.9em;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  list-style: none;
+  padding: 2px 0 6px;
+}
+.notes-toggle > summary:hover { text-decoration-style: solid; }
+.notes-toggle > summary::-webkit-details-marker { display: none; }
+.notes-toggle > summary::before { content: '+ '; }
+.notes-toggle[open] > summary::before { content: '− '; }
+.notes-toggle > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.notes-toggle[open] > summary { color: var(--ink); text-decoration: none; }
+.notes-toggle .notes-content {
+  margin-top: 8px;
+  padding-left: 1.5em;
+  border-left: 1px solid var(--ink-3);
+}
+.notes-toggle .notes-content p { margin: 4px 0; }
+
+/* Pension: larger deck under "Same pension, smaller basket" */
+.pen__title + .deck {
+  font-size: calc(var(--fs-body) * 1.3);
+  line-height: 1.5;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Pension: wound marks - filled red circles with ring (Daniel Horn style) */
+.pb-m {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 2px var(--red);
+}
+.pb-m--ns {
+  background: var(--paper);
+  border: 2px dashed var(--red);
+  box-shadow: none;
+}
+.pb-m:hover, .pb-m.on { outline: 3px solid var(--blue); outline-offset: 2px; }
+.wd-k { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--red); border: 2px solid var(--paper); box-shadow: 0 0 0 2px var(--red); vertical-align: middle; margin: 0 4px 0 10px; }
+.wd-k--ns { background: var(--paper); border-style: dashed; box-shadow: none; }
+
+/* Assize: estimated loaves marked with * */
+.loaf-est::after { content: '*'; color: var(--red); font-size: 0.7em; vertical-align: super; margin-left: 2px; }
+
+/* Line chart: loaf marks instead of dots */
+.chart-loaf { cursor: pointer; }
+.chart-loaf.est { stroke-dasharray: 4 3; }
+.chart-loaf.no-click { pointer-events: none; }
+
+/* Manicule for "Strike out" instruction */
+.manicule { display: inline-block; margin-right: 4px; font-size: 1.2em; }
+
+/* Instruction "Strike out what you would not buy." larger (1.25×) with manicule, above receipt */
+.strike-hint {
+  font-size: calc(var(--fs-body) * 1.25);
+  font-style: normal;
+  font-weight: 500;
+  margin: 8px 0 12px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* "Click a price..." normal note size under Your Market */
+.hint { font-size: var(--fs-note); font-style: italic; color: var(--ink-2); margin: 4px 0 8px; }
+
+/* Assize: instruction text same size/weight as intro */
+.bb-how { font-size: var(--fs-body); font-weight: normal; margin: 8px 0 6px; text-align: center; line-height: 1.35; }
+.bb-how b { font-weight: 600; }
+
+/* Bread detail panel */
+.bread-detail {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--ink);
+  outline: 4px double var(--ink);
+  outline-offset: -10px;
+  background: var(--paper);
+}
+
+/* STICKY BAR */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 3px double var(--ink);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 0;
+  margin: 0 -40px;
+  padding-left: 40px;
+  padding-right: 40px;
+  box-shadow: 0 4px 10px rgba(36,28,20,0.08);
+}
+.bar__t {
+  font-family: var(--sc);
+  font-size: 20px;
+  white-space: nowrap;
+}
+.bar__nav {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  font-family: var(--sc);
+  font-size: 17px;
+}
+.bar__link {
+  color: var(--blue);
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.bar__link:hover { color: var(--ink); }
+.bar__link.on {
+  color: var(--ink);
+  border-bottom-color: var(--red);
+}
+.bar__ed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--ink-2);
+  font-style: italic;
+}
+.bar__ed-label {
+  font-family: var(--sc);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--red);
+}
+.bar__ed select {
+  font-family: var(--text);
+  font-size: 16px;
+  color: var(--red);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--red);
+  padding: 2px 18px 2px 2px;
+  cursor: pointer;
+}
+.bar__ed select:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Section heading lab */
+.lab {
+  font-family: var(--sc);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  margin: 34px 0 6px;
+}
+h2.sec {
+  font-family: var(--sc);
+  font-weight: 400;
+  text-align: center;
+  color: var(--blue);
+  letter-spacing: 0.12em;
+  font-size: 26px;
+  margin: 8px 0 0;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 6px;
+}
+.deck {
+  text-align: center;
+  max-width: 760px;
+  margin: 14px auto 18px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+/* THE MONEY — coin grid */
+.coins {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.coin {
+  text-align: center;
+  padding: 18px 10px;
+  border-right: 1px solid var(--ink);
+}
+.coin:last-child { border-right: 0; }
+.coin img {
+  height: 96px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.coin h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 21px;
+  margin: 8px 0 10px;
+  line-height: 1.1;
+}
+.then {
+  font-size: 26px;
+  font-family: var(--display);
+  margin: 0;
+}
+.then small, .now small {
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-2);
+  font-family: var(--text);
+}
+.now {
+  margin: 10px 0 0;
+  font-size: 18px;
+  color: var(--red);
+}
+.plus {
+  font-family: var(--sc);
+  color: var(--blue);
+  font-size: 14px;
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+.plus:hover { text-decoration-style: solid; }
+.pound {
+  font-size: 80px;
+  line-height: 96px;
+  font-family: var(--display);
+  color: var(--ink-2);
+}
+
+/* CONTINENTAL EXPLAINER (War period) */
+.continental-blocks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+.cont-block {
+  background: var(--paper);
+  border: 1px solid var(--ink-3);
+  padding: 16px;
+}
+.cont-block h5 {
+  font-family: var(--sc);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+.cont-block p {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-2);
+  line-height: 1.5;
+  margin: 0;
+}
+.mc-slider-note {
+  text-align: center;
+  color: var(--ink-2);
+  margin: 16px 0 8px;
+  font-size: 16px;
+}
+.mc-slider-wrap {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto 24px;
+  padding: 0 20px;
+}
+#cont-slider {
+  width: 100%;
+  accent-color: var(--red);
+}
+.mc-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--label);
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 8px;
+}
+.mc-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mc-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--red);
+}
+.mc-slider-value {
+  font-family: var(--display);
+  font-size: 28px;
+  color: var(--red);
+  white-space: nowrap;
+  min-width: 280px;
+  text-align: right;
+}
+
+/* Responsive: 2 columns on narrow screens */
+@media (max-width: 900px) {
+  .continental-blocks { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* BREAD MAIN VIEW */
+h3.big {
+  font-family: var(--display);
+  font-weight: 400;
+  text-align: center;
+  font-size: 46px;
+  margin: 10px 0 4px;
+}
+.bt {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.side {
+  border: 1px solid var(--ink);
+  padding: 12px 14px;
+  text-align: center;
+}
+.side .k {
+  font-family: var(--sc);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+.side .v {
+  font-family: var(--display);
+  font-size: 30px;
+  margin: 4px 0 0;
+}
+.side .s {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-2);
+}
+.side .v .up { color: var(--red); font-size: 18px; }
+.intro {
+  text-align: center;
+  font-size: 19px;
+  max-width: 720px;
+  margin: 14px auto 6px;
+}
+.bal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px 1fr 60px;
+  align-items: center;
+  margin: 10px 0 0;
+}
+.arr {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.arr:hover:not(.off) { background: var(--ink); color: var(--paper); }
+.arr.off {
+  border-color: var(--ink-3);
+  color: var(--ink-3);
+  cursor: default;
+}
+.scale {
+  position: relative;
+  text-align: center;
+}
+.scale img {
+  width: 420px;
+  max-width: 100%;
+}
+.w {
+  position: absolute;
+  top: 6px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.w b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  color: var(--ink);
+}
+.w--l { left: 10%; }
+.w--r { right: 10%; }
+.w--r b { color: var(--red); }
+.verdict {
+  text-align: center;
+  font-family: var(--display);
+  font-size: 30px;
+  margin: 8px 0 2px;
+}
+.verdict i { color: var(--red); }
+.row-t {
+  text-align: center;
+  font-family: var(--sc);
+  letter-spacing: 0.1em;
+  font-size: 15px;
+  border-top: 3px double var(--ink);
+  padding-top: 10px;
+  margin-top: 24px;
+}
+.row-h {
+  text-align: center;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-2);
+  margin: 4px 0 14px;
+}
+.loaves {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  height: 150px;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 0 6px;
+  overflow-x: auto;
+}
+.lf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  flex: 1 0 auto;
+  min-width: 0;
+  position: relative;
+}
+.lf img {
+  display: block;
+}
+.lf .oz {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 2px;
+}
+.lf.est img { opacity: 0.55; }
+.lf.sel .oz { color: var(--red); font-weight: 500; }
+.lf.sel::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.yrs {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--ink-2);
+  padding: 12px 6px 0;
+}
+.key {
+  text-align: center;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-2);
+  margin-top: 10px;
+}
+
+/* BREAD DETAIL */
+.bread-detail {
+  margin-top: 40px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  outline: 4px double var(--ink);
+  outline-offset: -10px;
+  padding: 26px 34px;
+}
+.d-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+}
+.d-head .n {
+  font-family: var(--sc);
+  letter-spacing: 0.1em;
+}
+.d-head .ed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--ink-2);
+  font-style: italic;
+}
+.d-head select {
+  font-family: var(--text);
+  font-size: 16px;
+  color: var(--red);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--red);
+  padding: 2px 18px 2px 2px;
+  cursor: pointer;
+}
+.d-head select:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Chart axes */
+svg text { font-family: var(--text); fill: var(--ink); }
+.chart-axis line, .chart-axis path { stroke: var(--ink); }
+.chart-axis text { font-family: var(--text); fill: var(--ink); }
+.grid line { stroke: var(--ink-3); stroke-width: 0.5; }
+
+/* Ensure section containers are relative for absolute positioning */
+.col--lead, .col--mid, .col--right, .pen4 { position: relative; }
+
+/* Fix double "+ +" in nested notes-toggle (when notes-toggle inside notes-content) */
+.notes-toggle .notes-content .notes-toggle > summary::before { content: '+ '; }
+.notes-toggle .notes-content .notes-toggle[open] > summary::before { content: '− '; }
+
+/* Make sure nested notes-toggle summary stays blue */
+.notes-toggle .notes-content .notes-toggle > summary { color: var(--blue); text-decoration: underline; text-decoration-style: dotted; }
+.notes-toggle .notes-content .notes-toggle[open] > summary { color: var(--ink); text-decoration: none; }
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .bar { grid-template-columns: 1fr; gap: 12px; text-align: center; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+  .bar__nav { gap: 14px; font-size: 15px; }
+  .bt { grid-template-columns: 1fr; gap: 12px; }
+  .bal { grid-template-columns: 44px 1fr 44px; }
+  .coins { grid-template-columns: repeat(3, 1fr); }
+  .coin:nth-child(4) { border-right: 1px solid var(--ink); }
+  .coin:last-child { border-right: 0; }
+}
+/* ======================================================================
+   from tour_v1.css
+   ====================================================================== */
+/* tour_v1.css (2026-12-08) · guided tour MOCKUP for edition_v38_tour_mockup.html. Sara's reference: page thumbnails with a frame that moves over each part. */
+.tour-start { display: block; margin: 14px auto 0; font-family: var(--display); font-variant: small-caps; letter-spacing: .06em; font-size: 1.15rem; color: var(--blue); background: transparent; border: 1.5px solid var(--blue); padding: 6px 18px; cursor: pointer; }
+.tour-start:hover { background: var(--blue); color: var(--paper); }
+body.tour-on { overflow: hidden; background: #7f7b74; }
+body.tour-on .paper { position: fixed; margin: 0; z-index: 50; transform-origin: 0 0; transition: transform .9s cubic-bezier(.45,0,.2,1); box-shadow: 0 12px 50px rgba(0,0,0,.45); background: var(--paper); }
+.tour-frames { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 60; }
+.tour-frame { position: absolute; box-sizing: border-box; border-style: solid; border-color: #fffdf6; box-shadow: 0 0 0 2px rgba(36,28,20,.55), 0 6px 22px rgba(0,0,0,.25); animation: tframe .5s ease-out; }
+@keyframes tframe { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+.tour-lab { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); background: var(--ink); color: var(--paper); font-family: var(--display); font-variant: small-caps; letter-spacing: .08em; padding: .15em .7em; white-space: nowrap; }
+.tour-slip { position: fixed; right: 36px; top: 50%; transform: translateY(-50%); width: 340px; z-index: 80; background: var(--paper); color: var(--ink); padding: 22px 24px 18px; border: 1px solid var(--ink); outline: 4px double var(--ink); outline-offset: -9px; box-shadow: 0 10px 30px rgba(0,0,0,.4); font-family: var(--text); }
+.tour-k { margin: 0 0 6px; text-align: center; font-family: var(--display); font-variant: small-caps; letter-spacing: .1em; font-size: .95rem; color: var(--ink-2); border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+.tour-t { margin: 8px 0 8px; text-align: center; font-family: var(--display); font-size: 1.7rem; line-height: 1.1; font-weight: 400; }
+.tour-p { margin: 0 0 14px; font-size: 1.08rem; line-height: 1.4; }
+.tour-b { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--ink); padding-top: 10px; }
+.tour-b button, .tour-x { font-family: var(--display); font-size: 1.1rem; background: none; border: 0; color: var(--blue); cursor: pointer; padding: 2px 0; }
+.tour-b .tour-next { margin-left: auto; text-decoration: underline; }
+.tour-x { display: block; margin: 10px auto 0; font-size: .9rem; color: var(--ink-2); font-style: italic; }
+.tour-pulse { animation: tpulse 1.5s ease-out 5; border-radius: 4px; }
+@keyframes tpulse { 0% { box-shadow: 0 0 0 0 rgba(142,29,19,.6); } 100% { box-shadow: 0 0 0 14px rgba(142,29,19,0); } }
+
+/* ======================================================================
+   from tour_v2.css
+   ====================================================================== */
+/* tour_v2.css (2026-12-08) · over tour_v1.css: chapter line, "Explore more in this section" button, "watch" note for steps the tour does for you. */
+.tour-ch { display: block; font-size: .8rem; letter-spacing: .12em; color: var(--red); margin-top: 2px; }
+.tour-more { display: block; width: 100%; margin: 0 0 10px; font-family: var(--display); font-size: 1.05rem; color: var(--blue); background: none; border: 1px dashed var(--blue); padding: 6px 8px; cursor: pointer; }
+.tour-more:hover { background: rgba(40,60,110,.07); }
+.tour-w { display: block; margin: -6px 0 12px; font-style: italic; color: var(--red); font-size: .98rem; }
+.tour-b .tour-skip { font-size: .9rem; color: var(--ink-2); font-style: italic; }
+
+/* ======================================================================
+   from tour_v3.css
+   ====================================================================== */
+/* tour_v3.css (2026-12-08) · over tour_v1/v2.css: while the tour runs, a detail box opens on the left so the tour slip (right) never covers it. */
+body.tour-on .z-box { left: 24px; transform: none; width: calc(100vw - 460px); }
+body.tour-on .tour-slip { z-index: 80; }
+.tour-side { position: fixed; top: 0; right: 0; bottom: 0; width: 400px; z-index: 70; background: #7f7b74; box-shadow: -8px 0 24px rgba(0,0,0,.25); }
+
+/* ======================================================================
+   from tour_v7.css
+   ====================================================================== */
+/* tour_v7.css (2026-12-09, Claude chat) · over tour_v1/v2/v3.css: no grey side strip. Everything outside the framed part is dimmed (still readable behind); the slip sits on the dimmed right side and never covers the frame. */
+body.tour-on { background: #3a352f; }
+.tour-side { display: none !important; }
+.tour-frame--dim { box-shadow: 0 0 0 2px rgba(36,28,20,.55), 0 0 0 99999px rgba(20,16,12,.45); }
+body.tour-zoomstep .z-back { background: rgba(20,16,12,.45) !important; }
+body.tour-on .z-box { left: 24px; transform: none; width: calc(var(--tour-area, 1040px) - 48px); max-width: none; }
+.tour-slip { overflow-y: auto; }
+.tour-k { line-height: 1.3; }
+.tour-ch { display: block; margin-top: 4px; }
+.tour-more { font-family: var(--display); }
+
+/* ======================================================================
+   from fix_v43b.css
+   ====================================================================== */
+/* fix_v43b.css (2026-12-09, Claude chat) · Bread main view (Sara): side boxes ~15% smaller, less empty space under the balance, one rule only above the loaf row. */
+#bread .bt { grid-template-columns: 0.85fr 1.5fr 0.85fr; gap: 18px; }
+#bread .bt .side { padding: 9px 11px; }
+#bread .bt .side .k { font-size: 11px; }
+#bread .bt .side .v { font-size: 25px; }
+#bread .bt .side .s { font-size: 12px; }
+#bread .bt .side .v .up { font-size: 15px; }
+#bread .bt .side .fx-chg { font-size: 12px; }
+#bread .bal { margin-top: 4px; }
+#bread .verdict { margin: 2px 0 0; }
+#bread .bb-strip { border-top: 0; margin-top: 8px; padding-top: 0; }
+#bread .bb-strip .row-t { margin-top: 6px; }
+#bread .bb-strip .row-h { margin-bottom: 8px; }
+#bread .loaves { height: auto; min-height: 64px; padding-top: 6px; }
+/* Column rules (Sara): the top band's left rule sat 30px right of the news column's rule; now both are one straight line from the top band to the bottom. */
+.band3 { grid-template-columns: 230px minmax(0, 1fr) 230px; }
+.page3 { margin-top: 0 !important; }
+
+/* ======================================================================
+   from fix_v43d.css
+   ====================================================================== */
+/* fix_v43d.css (2026-12-09, Claude chat) · Bread on the page: the loaf row was under the white fade at the bottom of the section. The section now ends after the loaf row (no fade); the long source list shows only when the bread is opened large. */
+.bread-wrap { max-height: none; }
+.bread-wrap::after { display: none; }
+.bread-wrap #bread > .src { display: none; }
+.z-in .bread-wrap #bread > .src { display: block; }
+.bread-wrap { padding-bottom: 58px; }
+.z-in .bread-wrap { padding-bottom: 0; }
+
+/* ======================================================================
+   from tour_v7c.css
+   ====================================================================== */
+/* tour_v7c.css (2026-12-09, Claude chat) · while the tour runs, estimated loaves in the bread row are drawn in full ink so they can be seen on a projector (the slip says they are estimates). */
+body.tour-on #bread .lf.est img { opacity: 1; }
+
+/* ======================================================================
+   from tour_v7d.css
+   ====================================================================== */
+/* tour_v7d.css (2026-12-09, Claude chat) · over tour_v7c.css: the estimated loaf picture itself is pale, so while the tour runs the row uses the full-ink loaf picture (the slip says they are estimates). */
+body.tour-on #bread .lf.est img { content: url(../assets/loaf_sara_v1.png); opacity: 1; }
+
+/* ======================================================================
+   from fix_v43h.css
+   ====================================================================== */
+/* fix_v43h.css (2026-12-10, Claude chat) · Sara: the section menu dividers did not meet the column rules below. First and last menu cells now have the width of the side columns (230px), so those two dividers continue the column rules. */
+nav.secnav > a { flex: 1 1 0; }
+nav.secnav > a:first-child, nav.secnav > a:last-child { flex: 0 0 230px; }
+
+/* ======================================================================
+   from welcome_v1.css
+   ====================================================================== */
+/* welcome_v1.css (2026-12-08) · welcome card on load (Sara: like the iMovie welcome): what the paper is, how the page is built, "Read the paper" or "Take the tour". */
+.wl-back { position: fixed; inset: 0; z-index: 90; background: rgba(36, 28, 20, .55); display: flex; align-items: center; justify-content: center; }
+.wl { width: min(760px, 92vw); background: var(--paper); color: var(--ink); padding: 34px 44px 28px; border: 1px solid var(--ink); outline: 5px double var(--ink); outline-offset: -12px; box-shadow: 0 16px 50px rgba(0,0,0,.45); text-align: center; font-family: var(--text); }
+.wl-k { margin: 0; font-family: var(--display); font-variant: small-caps; letter-spacing: .12em; color: var(--ink-2); font-size: 1rem; }
+.wl-t { margin: 6px 0 4px; font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: 1.05; }
+.wl-rule { border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); height: 3px; margin: 12px 0 16px; }
+.wl-p { margin: 0 auto 18px; max-width: 600px; font-size: 1.15rem; line-height: 1.45; }
+.wl-map { display: grid; grid-template-columns: 1fr 2.2fr 1fr; gap: 10px; margin: 0 auto 10px; max-width: 600px; }
+.wl-col { border: 1px solid var(--ink); padding: 10px 8px; font-size: .95rem; line-height: 1.3; min-height: 120px; display: flex; flex-direction: column; justify-content: center; }
+.wl-col b { display: block; font-family: var(--display); font-variant: small-caps; letter-spacing: .06em; font-weight: 400; font-size: 1.05rem; margin-bottom: 4px; }
+.wl-col--mid { background: rgba(36, 28, 20, .04); }
+.wl-col--side { color: var(--ink-2); }
+.wl-col ol { list-style: none; margin: 4px 0 0; padding: 0; }
+.wl-col li { margin: 2px 0; }
+.wl-cap { margin: 0 0 22px; font-style: italic; color: var(--ink-2); font-size: 1rem; }
+.wl-b { display: flex; justify-content: center; gap: 18px; }
+.wl-b button { font-family: var(--display); font-size: 1.2rem; padding: 8px 24px; cursor: pointer; border: 1.5px solid var(--blue); }
+.wl-read { background: transparent; color: var(--blue); }
+.wl-tour { background: var(--blue); color: var(--paper); }
+.wl-b button:hover { filter: brightness(1.1); text-decoration: underline; }
+
+/* ======================================================================
+   from fix_v41b.css
+   ====================================================================== */
+/* fix_v41b.css (2026-12-08) · quick fixes over v41 (Sara): Continental title big again (as v40), one short explainer in larger type instead of four boxes, no "Change region or period" link left. */
+#money .mc-kick { font-family: var(--display); font-style: normal; font-size: 2.9rem; line-height: 1.1; text-align: center; color: var(--ink); margin: 10px 0 6px; letter-spacing: 0; text-transform: none; }
+#money .mc-kick i { font-style: italic; }
+#money .continental-blocks { display: block; max-width: 860px; margin: 6px auto 14px; }
+#money .cont-lead { font-size: 1.35rem; line-height: 1.5; text-align: center; margin: 0; color: var(--ink); }
+#money .cont-lead b { color: var(--red); font-weight: 500; }
+.section-backlink { display: none !important; }
+#money .mn-notes { margin: 8px 0 0; }
+#money .mn-note-p { font-size: 14px; font-style: italic; color: var(--ink-2); margin: 4px 0; text-align: left; }
+#bread .fx-chg { display: block; font-family: var(--text); font-size: 14px; margin-top: 4px; }
+#bread .fx-chg > summary { cursor: pointer; color: var(--blue); list-style: none; font-style: italic; }
+#bread .fx-chg > summary::-webkit-details-marker { display: none; }
+#bread .fx-chg > summary::before { content: '▸ '; }
+#bread .fx-chg[open] > summary::before { content: '▾ '; }
+#bread .fx-chg > span { display: block; color: var(--ink-2); }
+/* as many columns as cards (Confederation has 4: no empty fifth column) */
+#money-coins .coins { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 1fr; }
+/* bills (paper money) larger and centred in their card */
+#money-coins .coin .mc-img { height: 130px; justify-content: center; align-items: center; }
+#money-coins .coin { margin: 0 !important; padding: 18px 12px; }
+#money-coins .coin .mc-img { width: 100%; }
+#money-coins .coin .mc-img img[src*="bill_"] { flex: 0 0 auto; width: 100%; max-width: 300px; max-height: 130px; height: auto; object-fit: contain; }
+
+/* ======================================================================
+   from fix_v41c.css
+   ====================================================================== */
+/* fix_v41c.css (2026-12-09) · class feedback: side columns quieter (lighter ink, still readable) so the eye stays on the four stories; map region names readable (see fix_v41c.js). */
+.col--left, .col--side { color: #8a7d69; }
+.col--left h4, .col--left h5, .col--side h4, .col--side h5 { color: #7a6c58; }
+.col--left .ad__src, .col--side .ad__src { color: #9b8f7c; }
+.col--left img, .col--side img { opacity: .7; }
+.col--left .news, .col--left .body { color: #7f725f; }
+.col--left:hover, .col--side:hover { color: #5d5143; transition: color .3s; }
+#map text.rl { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+/* 9 Dec, Sara: the side notices were too faint to read (old .ad rule: opacity .55 + blur). Readable now, still quieter than the stories. */
+.ad { opacity: .9 !important; filter: none !important; }
+.ad--img { opacity: .9 !important; }
+.col--left, .col--side { color: #6b5f50; }
+.col--left .ad__src, .col--side .ad__src { color: #84786a; }
+.col--left img, .col--side img { opacity: .85; }
+
+/* ======================================================================
+   from fix_v44.css
+   ====================================================================== */
+/* fix_v44.css (2026-12-19, Claude chat) · no horizontal scroll bar on any screen (with fit_v44.js). */
+html, body { max-width: 100%; overflow-x: hidden; }

@@ -1,2 +1,0 @@
-/* fix_v44.css (2026-12-19, Claude chat) · no horizontal scroll bar on any screen (with fit_v44.js). */
-html, body { max-width: 100%; overflow-x: hidden; }

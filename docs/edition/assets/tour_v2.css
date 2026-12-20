@@ -1,6 +1,0 @@
-/* tour_v2.css (2026-12-08) · over tour_v1.css: chapter line, "Explore more in this section" button, "watch" note for steps the tour does for you. */
-.tour-ch { display: block; font-size: .8rem; letter-spacing: .12em; color: var(--red); margin-top: 2px; }
-.tour-more { display: block; width: 100%; margin: 0 0 10px; font-family: var(--display); font-size: 1.05rem; color: var(--blue); background: none; border: 1px dashed var(--blue); padding: 6px 8px; cursor: pointer; }
-.tour-more:hover { background: rgba(40,60,110,.07); }
-.tour-w { display: block; margin: -6px 0 12px; font-style: italic; color: var(--red); font-size: .98rem; }
-.tour-b .tour-skip { font-size: .9rem; color: var(--ink-2); font-style: italic; }

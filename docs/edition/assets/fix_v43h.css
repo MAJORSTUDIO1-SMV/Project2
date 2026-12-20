@@ -1,3 +1,0 @@
-/* fix_v43h.css (2026-12-10, Claude chat) · Sara: the section menu dividers did not meet the column rules below. First and last menu cells now have the width of the side columns (230px), so those two dividers continue the column rules. */
-nav.secnav > a { flex: 1 1 0; }
-nav.secnav > a:first-child, nav.secnav > a:last-child { flex: 0 0 230px; }
